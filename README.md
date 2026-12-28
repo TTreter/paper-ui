@@ -38,3 +38,7 @@ Não edite estes arquivos à mão, porque os scripts escrevem por cima:
 - O `.zip` de entrega vem de `zip.py` e fica fora do Git.
 
 Vários scripts e testes ainda usam caminhos fixos do ambiente em que foram feitos (`/tmp/...`, `/mnt/project-files/...`). Ajuste-os antes de rodar em outro computador. A biblioteca em si não depende deles.
+
+## Licença
+
+[MIT](LICENSE). Pode usar, mudar e distribuir, inclusive em projetos comerciais, mantendo o aviso de direitos autorais.
