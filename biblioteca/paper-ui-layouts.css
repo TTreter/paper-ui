@@ -1,0 +1,267 @@
+/* Paper UI, layouts. Carregue depois do paper-ui.css e dos módulos que o layout usar.
+   Os layouts medem o próprio espaço, não a tela: funcionam na página inteira ou dentro de um painel.
+   Faixas: estreita até 640 px, média de 641 a 1023 px, larga a partir de 1024 px.
+   A ordem do HTML é a ordem de leitura no celular. */
+
+/* Raiz: cria a medida para tudo o que está dentro. */
+.pp-l{container:pp-l/inline-size;overflow-x:clip;--pp-l-vao:20px;--pp-l-margem:16px;color:var(--pp-tinta);min-width:0}
+.pp-l :where([class*="pp-l-"]),.pp-l :where([class*="pp-l-"])>*{min-width:0}
+.pp-l :where(h2,h3,h4,p){margin:0} .pp-l :where(h2){font-size:30px;line-height:1.15}
+.pp-l :where(p,h2,h3,li,strong){overflow-wrap:break-word}
+.pp-l .pp-midia{max-width:none}
+
+/* O que está escondido fica escondido, mesmo quando a peça define o próprio display. */
+.pp-l [hidden]{display:none!important}
+
+/* Peças de arranjo */
+.pp-l-folga{padding:var(--pp-l-margem);max-width:1240px;margin-inline:auto}
+.pp-l-pilha{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--pp-l-vao);align-content:start}
+.pp-l-linha{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;justify-content:space-between}
+.pp-l-linha>.pp-busca{flex:1 1 220px;max-width:380px}
+.pp-l-numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:var(--pp-l-vao)}
+.pp-l-numeros .pp-tendencia{margin-top:4px;font-size:15px}
+.pp-l-cartoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(var(--pp-l-min,220px),100%),1fr));gap:var(--pp-l-vao)}
+/* Dois blocos: principal e apoio. pp-igual divide ao meio; --pp-l-lado muda a largura do apoio. */
+.pp-l-dois{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--pp-l-vao);align-items:start}
+.pp-l-tres{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--pp-l-vao);align-items:start}
+.pp-l-texto{max-width:68ch;line-height:1.65;font-size:18px} .pp-l-texto>*+*{margin-top:18px} .pp-l-texto>h3{margin-top:34px;font-size:24px;scroll-margin-top:24px}
+.pp-l-folha{padding:clamp(20px,5cqi,48px);border-radius:var(--pp-raio);background:var(--pp-folha-fundo);box-shadow:var(--pp-n2)}
+
+/* Moldura de aplicação: lateral na tela larga, trilho na média, barra embaixo na estreita. */
+.pp-l-app{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--pp-l-vao);padding:var(--pp-l-margem)}
+.pp-l-app>.pp-lateral{display:none}
+.pp-l-app>.pp-barra{position:sticky;bottom:12px;z-index:20}
+
+/* Lista e detalhe */
+.pp-l-par{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--pp-l-vao);align-items:start}
+.pp-l-par>.pp-l-detalhe{display:none} .pp-l-par[data-aberto]>.pp-l-lista{display:none} .pp-l-par[data-aberto]>.pp-l-detalhe{display:block}
+.pp-l-detalhe>:not([hidden]){animation:pp-l-entra var(--pp-folha) var(--pp-papel-fino)}
+@keyframes pp-l-entra{0%{opacity:0;transform:translateX(10px)}}
+.pp-l-itens{list-style:none;margin:0;padding:6px;border-radius:var(--pp-raio);background:var(--pp-folha-fundo);box-shadow:var(--pp-n1)}
+.pp-l-itens button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;width:100%;padding:13px 14px;border:0;border-radius:10px;background:none;color:inherit;text-align:left;cursor:pointer;transition:box-shadow var(--pp-leve),background-color var(--pp-leve)}
+.pp-l-itens small{color:var(--pp-tinta2)} .pp-l-itens span:last-child{grid-column:1/-1;color:var(--pp-tinta2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pp-l-itens button:hover{background:rgb(var(--pp-s)/calc(.06*var(--pp-fs)))} .pp-l-itens button[aria-current]{box-shadow:var(--pp-poco),inset 4px 0 0 var(--pp-cor)}
+
+/* Bloco que recolhe só na tela estreita: <div class="pp-ficha pp-l-recolhe"><button aria-expanded="false">…</button><div class="pp-fole"><div>…</div></div></div> */
+.pp-l-recolhe>.pp-fole>div>*{margin:0;padding:0 16px 16px} .pp-l-recolhe .pp-calendario{margin-inline:auto}
+
+/* Comparar versões: duas folhas com os artigos alinhados. Cada li leva dois div: antes e depois. */
+.pp-l-versoes{position:relative;isolation:isolate;list-style:none;margin:0;padding:8px 0;display:grid;border-radius:var(--pp-raio);background:var(--pp-folha-fundo);box-shadow:var(--pp-n2)}
+.pp-l-versoes>li{position:relative;display:grid;gap:14px;padding:18px 20px;line-height:1.65;scroll-margin:90px 0} .pp-l-versoes>li+li{border-top:1px solid var(--pp-fio)}
+.pp-l-versoes>li>div::before{content:attr(data-rotulo);display:block;font-size:14px;font-weight:700;color:var(--pp-tinta2)} .pp-l-versoes>li:not([data-mudou])>div+div{display:none}
+.pp-l-versoes>li:not([data-mudou])>div::before{content:"Igual nas duas"}
+.pp-l-versoes>li[data-atual]::before{content:"";position:absolute;left:6px;top:14px;bottom:14px;width:5px;border-radius:3px;background:var(--pp-cor)} .pp-l-versoes>li:focus{outline:none} .pp-l-versoes>li:focus-visible{outline:2px solid var(--pp-cor);outline-offset:-3px;border-radius:8px}
+.pp-l-versoes[data-ver=antes]>li>div+div,.pp-l-versoes[data-ver=depois]>li[data-mudou]>div:first-child{display:none}
+.pp-l-versoes[data-so]>li:not([data-mudou]){display:none}
+.pp-l :is(del,.pp-l-saiu){text-decoration:line-through 2px var(--pp-erro);text-decoration-skip-ink:none;color:var(--pp-tinta2)} .pp-l ins{text-decoration:none}
+.pp-l-fixa{position:sticky;top:0;z-index:10;padding:12px;margin:-12px;border-radius:var(--pp-raio);background:var(--pp-grao),linear-gradient(var(--pp-cama),var(--pp-cama))}
+
+/* Texto legal: cada artigo com o botão de copiar ao lado; a redação antiga aparece quando a raiz tem data-antigas. */
+.pp-l-artigo{position:relative;padding-right:56px;scroll-margin-top:24px} .pp-l-artigo>.pp-copiar{position:absolute;right:0;top:-6px;width:44px;min-height:44px;padding:0} .pp-l-artigo p+p{margin-top:8px}
+.pp-l-antiga{display:none} [data-antigas] .pp-l-antiga{display:block} .pp-l-antiga small{display:block;color:var(--pp-tinta2)}
+
+/* Livro-caixa: números alinhados à direita e linha de total. */
+.pp-l-caixa :is(th,td):nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums} /* Lista de arquivos: a ação fica na ponta. */
+.pp-l-arquivos td:last-child{text-align:right}
+.pp-l-caixa tfoot td{font-weight:700;border-top:3px double var(--pp-borda)}
+
+/* Agenda: dias sem item visível somem; no calendário, um ponto marca os dias com evento. */
+.pp-agenda>section:not(:has(li:not([hidden]))){display:none} .pp-l :is(.pp-agenda) li>span{flex-basis:100%;color:var(--pp-tinta2)}
+.pp-calendario [data-tem]{position:relative;font-weight:700} .pp-calendario [data-tem]::after{content:"";position:absolute;left:calc(50% - 3px);bottom:12%;width:6px;height:6px;border-radius:50%;background:var(--pp-g2,#c4552d)} .pp-calendario [data-tem][aria-pressed=true]::after{background:currentColor}
+
+/* Só na tela estreita */
+.pp-l-estreita{display:block}
+
+/* Pessoas: cartões que viram lista na tela estreita. O contato abre no próprio cartão. */
+.pp-l-pessoas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:var(--pp-l-vao)}
+.pp-l-pessoa{align-content:start;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 16px;align-items:start;padding:18px 18px 8px;border-radius:var(--pp-raio);background:var(--pp-folha-fundo);box-shadow:var(--pp-n1)} .pp-l-pessoa h3{font-size:19px} .pp-l-pessoa p{color:var(--pp-tinta2)} .pp-l-pessoa .pp-selo{margin-top:6px}
+.pp-l-pessoa>.pp-botao{grid-column:2;justify-self:start;margin-left:-16px} .pp-l-pessoa>.pp-fole{grid-column:1/-1}
+
+/* Mapa com legenda */
+.pp-l-mapa{margin:0;padding:10px;border-radius:var(--pp-raio);background:var(--pp-folha-fundo);box-shadow:var(--pp-n1)} .pp-l-mapa>svg{display:block;width:100%;height:auto;border-radius:calc(var(--pp-raio) - 6px)} .pp-l-mapa figcaption{padding:12px 8px 4px}
+
+/* Monte: uma folha por vez, com as próximas aparecendo por baixo. data-resta diz quantas há. */
+.pp-l-monte{position:relative;isolation:isolate;display:grid;gap:26px} .pp-l-monte>article{position:relative;min-height:230px;display:grid;gap:12px;align-content:start;animation:pp-l-sobe var(--pp-dobra) var(--pp-papel-fino)} .pp-l-monte>article:focus{outline:none} .pp-l-monte>article>h3{font-size:24px}
+.pp-l-monte>article::before,.pp-l-monte>article::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:var(--pp-raio);background:var(--pp-folha-fundo);box-shadow:var(--pp-n1);transform:translateY(8px) rotate(.7deg)} .pp-l-monte>article::after{z-index:-2;transform:translateY(15px) rotate(-.8deg)}
+.pp-l-monte>article{isolation:auto} .pp-l-monte:is([data-resta="1"],[data-resta="0"])>article::before,.pp-l-monte:not([data-resta="3"])>article::after{display:none}
+.pp-l-monte .pp-carimbo{position:absolute;right:24px;bottom:22px} .pp-l-sai{animation:pp-l-sai var(--pp-folha) var(--pp-papel-fino) forwards!important}
+@keyframes pp-l-sobe{0%{opacity:.4;transform:translateY(12px)}} @keyframes pp-l-sai{to{opacity:0;transform:translateX(70px) rotate(4deg)}}
+
+/* Quadro: colunas lado a lado; na tela estreita só a que tem data-vista. */
+.pp-l-quadro li.pp-l-nota{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start;line-height:1.4} .pp-l-nota>div:last-child{grid-column:1/-1;display:flex;gap:8px} .pp-l-nota .pp-botao{min-width:44px;min-height:40px;padding:0;font-size:21px}
+
+
+/* Votos em selos */
+.pp-l-votos{display:flex;flex-wrap:wrap;gap:10px}
+
+/* Conteúdo no meio da tela, na largura e na altura */
+.pp-l-meio{min-height:min(720px,86dvh);display:grid;place-items:center;padding:24px 16px}
+.pp-l-aviso-grande{display:grid;justify-items:center;gap:22px;max-width:620px;margin-inline:auto;text-align:center} .pp-l-aviso-grande>.pp-busca{width:min(100%,380px)} .pp-l-aviso-grande h2{margin-block:14px 6px}
+
+/* Tarefas com a situação na ponta */
+.pp-l-tarefas{list-style:none;margin:0;padding:0} .pp-l-tarefas li{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:6px 0} .pp-l-tarefas li+li{border-top:1px solid var(--pp-fio)} .pp-l-tarefas small{display:block;color:var(--pp-tinta2)}
+
+/* Campos curtos na mesma linha */
+.pp-l-curtos{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:16px}
+
+/* Comparação: uma folha por item escolhido, lado a lado */
+.pp-l-compara{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:var(--pp-l-vao)} .pp-l-compara>article{padding:20px;border-radius:var(--pp-raio);background:var(--pp-folha-fundo);box-shadow:var(--pp-n2);animation:pp-l-sobe var(--pp-folha) var(--pp-papel-fino)} .pp-l-compara h3{margin-bottom:10px}
+
+/* Lista dentro de painel: sem uma segunda moldura */
+.pp-l .pp-painel .pp-lista{background:none;box-shadow:none;border-radius:0;margin:-8px 0} .pp-l .pp-painel .pp-lista>li{padding-inline:0} .pp-l .pp-lista>li{border-top:0} .pp-l .pp-lista>li:not([hidden])~li{border-top:1px solid var(--pp-fio)}
+
+/* Busca no centro da tela */
+.pp-l-procura{max-width:640px;padding-top:clamp(28px,12cqi,120px);text-align:center} .pp-l-procura .pp-sugestoes{justify-content:center}
+
+/* Documento oficial: o carimbo fica ao lado de um título, onde não há texto */
+.pp-l-oficial>header{position:relative} .pp-l-oficial .pp-carimbo{position:absolute;right:0;top:50%;translate:0 -50%;z-index:1}
+.pp-l-linha>.pp-dividido{margin-left:auto}
+.pp-l-contas{width:100%;border-collapse:collapse} .pp-l-contas :is(th,td){padding:11px 0;border-bottom:1px solid var(--pp-fio);font-weight:400;text-align:left} .pp-l-contas td{text-align:right;font-variant-numeric:tabular-nums} .pp-l-contas tfoot :is(th,td){font-weight:700;border-top:3px double var(--pp-borda);border-bottom:0}
+
+/* Índice com visto nas seções completas */
+.pp-l-vistos [data-feito]::after{content:"";display:inline-block;width:11px;height:6px;margin-left:10px;border:solid var(--pp-ok);border-width:0 0 2.5px 2.5px;transform:translateY(-4px) rotate(-45deg)}
+
+/* Uma pergunta por página */
+.pp-l-pergunta{border:0;margin:0;padding:0;min-width:0} .pp-l-pergunta legend{padding:0} .pp-l-pergunta>p:not(.pp-ajuda){margin:8px 0 16px;color:var(--pp-tinta2)} .pp-l h2[tabindex="-1"]:focus{outline:none}
+[data-passo]:not([hidden]){animation:pp-l-entra var(--pp-folha) var(--pp-papel-fino)}
+
+/* Barra de salvar: sobe da borda de baixo quando algo muda */
+.pp-l-salvar{position:sticky;bottom:16px;z-index:10;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding:12px 16px 12px 20px;border-radius:var(--pp-raio);background:var(--pp-folha-fundo);box-shadow:var(--pp-n3);animation:pp-l-sobe var(--pp-folha) var(--pp-papel-fino)}
+
+/* Lugar do primeiro item */
+.pp-l-tracejado{border:2px dashed var(--pp-borda);box-shadow:none}
+
+/* Só na tela larga, ou só na estreita */
+.pp-l-largo{display:none}
+.pp-l .pp-mes.pp-l-largo .pp-evento{height:auto;min-height:38px;padding:4px 7px;border-left:4px solid var(--c,var(--pp-cor));font-size:13px;background:color-mix(in srgb,var(--c,var(--pp-cor)) 17%,var(--pp-peca))} .pp-l .pp-mes.pp-l-largo>div{min-height:92px}
+
+/* Alfinetes sobre o mapa */
+.pp-l-pinos{position:relative;border-radius:calc(var(--pp-raio) - 6px);overflow:hidden} .pp-l-pinos>svg{display:block;width:100%;height:auto}
+.pp-l-pinos>button{position:absolute;width:44px;height:48px;padding:4px 7px 0;margin:-48px 0 0 -22px;border:0;background:none;cursor:pointer;transform-origin:50% 100%;transition:transform var(--pp-leve) var(--pp-mola)}
+.pp-l-pinos>button svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(1px 3px 2px rgb(60 40 20/.4))} .pp-l-pinos>button path{fill:#7c7468;transition:fill var(--pp-leve)} .pp-l-pinos circle{fill:#fffdf8} .pp-l-pinos>button:hover{transform:scale(1.1)} .pp-l-pinos>button[aria-current]{transform:scale(1.3);z-index:1} .pp-l-pinos>button[aria-current] path{fill:#a82437}
+
+/* Três colunas iguais */
+.pp-l-tres-iguais{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:var(--pp-l-vao);align-items:start}
+
+/* Folha de documento e comentários na margem */
+.pp-l-a4{padding:clamp(22px,7cqi,84px)} .pp-l-a4>[contenteditable]:focus{outline:none} .pp-l-a4:focus-within{box-shadow:var(--pp-n2),0 0 0 2px var(--pp-cor)} .pp-l-a4 ul{padding-left:1.3em}
+.pp-l-comenta{padding:14px 16px;border-radius:3px 3px 16px 3px;background:var(--pp-grao-claro),#fbe58a;color:#33302b;box-shadow:var(--pp-n1)} .pp-l-comenta .pp-fila{margin-top:10px} .pp-l-pisca{animation:pp-l-pisca 700ms var(--pp-papel-fino) 2} @keyframes pp-l-pisca{50%{opacity:.35}}
+
+/* Conversa: falas da pessoa em papel colorido; o campo fica preso embaixo */
+.pp-l-conversa{display:grid;grid-template-rows:auto 1fr auto;gap:var(--pp-l-vao);min-height:min(640px,80dvh)} .pp-l-falas{display:grid;gap:14px;align-content:start}
+.pp-l-falas>p{max-width:min(56ch,88%);padding:13px 17px;border-radius:14px 14px 14px 4px;background:var(--pp-folha-fundo);box-shadow:var(--pp-n1);line-height:1.5;justify-self:start;white-space:pre-line;animation:pp-l-sobe var(--pp-folha) var(--pp-papel-fino)} .pp-l-falas>p[data-de=eu]{justify-self:end;border-radius:14px 14px 4px 14px;background:var(--pp-grao),linear-gradient(var(--pp-cor),var(--pp-cor));color:var(--pp-sobre)}
+.pp-l-escreve{position:sticky;bottom:0;padding:12px 12px 16px;margin:0 -12px;background:var(--pp-grao),linear-gradient(var(--pp-cama),var(--pp-cama))} .pp-l-escreve .pp-sugestoes{margin:0 0 12px} .pp-l-envia{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end} .pp-l-envia .pp-entrada{min-height:50px;max-height:180px;resize:none} .pp-l-envia .pp-botao{width:50px;min-height:50px;padding:0;justify-content:center}
+
+/* Dois números na mesma linha, sem moldura própria */
+.pp-l-dupla{display:flex;flex-wrap:wrap;gap:10px 28px;margin-bottom:18px} .pp-l-dupla span{display:block;color:var(--pp-tinta2)} .pp-l-dupla strong{font:600 28px/1.2 var(--pp-fonte-titulo)}
+
+/* Célula com número e minigráfico */
+.pp-l-celulas td>div{display:flex;align-items:center;gap:16px} .pp-l-celulas td strong{min-width:62px;font-size:20px} .pp-l-celulas .pp-grafico{width:110px;flex:none;margin:0} .pp-l-celulas .pp-grafico figcaption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)} .pp-l-celulas .pp-grafico svg text{display:none}
+
+/* Planta: cadeiras em volta da mesa */
+.pp-l-planta{position:relative;aspect-ratio:5/3.6;min-height:270px;width:min(100%,640px);margin-inline:auto;border-radius:var(--pp-raio);box-shadow:var(--pp-poco);border:1px solid var(--pp-fio)} .pp-l-planta>i{position:absolute;left:32%;right:32%;top:52%;padding:14px 0;border-radius:var(--pp-raio);background:var(--pp-folha-fundo);box-shadow:var(--pp-n1);text-align:center;font-style:normal;color:var(--pp-tinta2)}
+.pp-l-planta>button{position:absolute;width:52px;height:52px;margin:-26px 0 0 -26px;border:2px dashed var(--pp-borda);border-radius:14px 14px 8px 8px;background:none;color:var(--pp-tinta2);font-weight:700;cursor:pointer;transition:transform var(--pp-leve) var(--pp-papel-fino),background-color var(--pp-leve)} .pp-l-planta>button[aria-pressed=true]{border:0;background:var(--pp-cor);color:var(--pp-sobre);box-shadow:var(--pp-n2)} .pp-l-planta>button:hover{transform:translateY(-2px)} .pp-l-planta>button[data-atual]{outline:3px solid var(--pp-g2,#c4552d);outline-offset:3px}
+.pp-l-legenda{display:flex;flex-wrap:wrap;gap:8px 22px} .pp-l-legenda span{display:flex;align-items:center;gap:9px} .pp-l-legenda i{width:20px;height:20px;border-radius:6px;border:2px dashed var(--pp-borda)} .pp-l-legenda i[data-on]{border:0;background:var(--pp-cor)}
+
+/* Linhas com barra proporcional */
+.pp-l-barras :is(button,div){position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:13px 14px} .pp-l-barras small{font-size:16px;font-variant-numeric:tabular-nums} .pp-l-barras i{grid-column:1/-1;height:10px;border-radius:5px;background:linear-gradient(var(--pp-cor),var(--pp-cor)) 0/calc(var(--v)*100%) 100% no-repeat,rgb(var(--pp-s)/calc(.1*var(--pp-fs)))} .pp-l-caderno .pp-l-itens{padding:0;background:none;box-shadow:none} .pp-l-caderno .pp-l-barras div{padding:8px 0}
+.pp-l-barras button strong::after{content:"";display:inline-block;width:8px;height:8px;margin-left:10px;border:solid currentColor;border-width:2px 2px 0 0;transform:translateY(-1px) rotate(45deg)}
+
+/* Telão: papel escuro, números que se leem de longe */
+.pp-l-telao{display:grid;gap:clamp(16px,3cqi,40px);padding:clamp(18px,3.4cqi,48px);background:var(--pp-grao),linear-gradient(var(--pp-cama),var(--pp-cama));color:var(--pp-tinta)} .pp-l-telao header{display:flex;justify-content:space-between;gap:16px;font-size:clamp(18px,2.4cqi,32px)}
+.pp-l-telao section{text-align:center;padding:clamp(14px,3cqi,44px);border-radius:var(--pp-raio);background:var(--pp-folha-fundo);box-shadow:var(--pp-n2);font-size:clamp(22px,4cqi,54px);line-height:1.2} .pp-l-telao b{display:block;font:600 clamp(64px,15cqi,200px)/1.05 var(--pp-fonte-titulo);white-space:nowrap}
+.pp-l-telao aside{font-size:clamp(18px,2.2cqi,30px)} .pp-l-telao h3{font-size:1.1em} .pp-l-telao ul{list-style:none;margin:10px 0 16px;padding:0} .pp-l-telao li{display:flex;justify-content:space-between;gap:12px;padding:.45em 0;border-top:1px solid var(--pp-fio)} .pp-l-chega{animation:pp-l-sobe 700ms var(--pp-papel-fino)}
+
+/* Número grande com anel */
+.pp-l-heroi{display:flex;flex-wrap:wrap;gap:20px 44px;align-items:center} .pp-l-heroi>.pp-anel{--t:clamp(130px,24cqi,190px);flex:none} .pp-l-heroi strong{display:block;font:600 clamp(56px,11cqi,96px)/1.05 var(--pp-fonte-titulo)} .pp-l-heroi>div:last-child{flex:1 1 240px}
+
+/* Caderno aberto: uma página de cada lado, com o vinco no meio */
+.pp-l-caderno{display:grid;border-radius:var(--pp-raio);background:var(--pp-folha-fundo);box-shadow:var(--pp-n2)} .pp-l-caderno>section{padding:clamp(18px,3cqi,36px);display:grid;gap:18px;align-content:start} .pp-l-caderno[data-lado="0"]>:last-child,.pp-l-caderno[data-lado="1"]>:first-child{display:none}
+
+.pp-l-forte{display:block;font:600 34px/1.2 var(--pp-fonte-titulo)}
+
+/* Mosaico: a ordem do HTML vale no celular; na tela larga, o primeiro bloco domina */
+.pp-l-mosaico{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--pp-l-vao)} .pp-l-mosaico>:is(:nth-child(1),:nth-child(n+4)){grid-column:1/-1} .pp-l-mosaico>*{margin:0} .pp-l-mosaico .pp-midia{display:grid;grid-template-rows:minmax(150px,1fr) auto auto} .pp-l-mosaico .pp-midia>svg{width:100%;height:100%;aspect-ratio:auto;min-height:150px}
+
+/* Tela única: uma folha, com divisões impressas em vez de cartões */
+.pp-l-unica{display:grid;border-radius:var(--pp-raio);background:var(--pp-folha-fundo);box-shadow:var(--pp-n2);overflow:hidden} .pp-l-unica>*{padding:18px 22px;border-top:1px solid var(--pp-fio)} .pp-l-unica>header{border:0;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;justify-content:space-between}
+
+/* Revista de dados: gráfico impresso na folha, ao lado do texto que o explica */
+.pp-l-revista{display:grid;gap:clamp(26px,5cqi,52px)} .pp-l-revista>header h2{font-size:clamp(30px,5cqi,50px);line-height:1.1;max-width:18ch} .pp-l-revista>section{display:grid;gap:22px;align-items:center} .pp-l-revista .pp-l-texto>h3{margin:0;font-size:24px} .pp-l-revista .pp-l-texto>h3+p{margin-top:10px}
+.pp-l-frase{margin:0;padding-left:22px;border-left:4px solid var(--pp-cor);font:500 clamp(22px,3.4cqi,32px)/1.3 var(--pp-fonte-titulo)} .pp-l-frase footer{margin-top:10px;font:400 16px var(--pp-fonte,inherit);color:var(--pp-tinta2)}
+
+/* Infográfico em cartaz */
+.pp-l-cartaz{display:grid;border-radius:var(--pp-raio);overflow:hidden;background:var(--pp-folha-fundo);box-shadow:var(--pp-n3);max-width:980px;margin-inline:auto} .pp-l-cartaz>header{position:relative;display:grid;color:#33302b;background:#f7d9a8} .pp-l-cartaz>header>svg{width:100%;height:auto;aspect-ratio:200/130;order:2} .pp-l-cartaz>header>div{padding:clamp(20px,4cqi,44px)} .pp-l-cartaz h2{font-size:clamp(34px,6.5cqi,64px);line-height:1.02;margin-bottom:10px}
+.pp-l-cartaz>:not(header){padding:clamp(20px,4cqi,44px)} .pp-l-cartaz>ul{list-style:none;margin:0;display:grid;gap:22px;align-content:center} .pp-l-cartaz>ul>li{display:grid;grid-template-columns:92px minmax(0,1fr);align-items:center;font-size:18px} .pp-l-cartaz>ul strong{font:600 46px/1 var(--pp-fonte-titulo)}
+
+/* Rodapé da ficha */
+.pp-l-ficha-pe{margin-top:14px;padding-top:12px;border-top:1px solid var(--pp-fio)} .pp-l-cartoes>.pp-cartao:has(.pp-l-ficha-pe){display:grid;grid-template-rows:1fr auto}
+
+/* Painel montável: controles só no modo de edição */
+.pp-l-mexe{display:none;gap:4px} .pp-l-mexe .pp-botao{width:44px;min-height:44px;padding:0;justify-content:center} [data-edita]>*>*>.pp-l-mexe{display:flex;width:100%} .pp-l-monta[data-edita]{border-radius:var(--pp-raio);outline:2px dashed var(--pp-borda);outline-offset:10px} .pp-l-monta>.pp-cartao{align-content:start}
+.pp-l-fora{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:8px}
+
+/* Mesa de criação: o cartaz sobre a superfície */
+.pp-l-mesa-corte{display:grid;place-items:center;padding:clamp(18px,4cqi,48px);border-radius:var(--pp-raio);box-shadow:var(--pp-poco);border:1px solid var(--pp-fio)} .pp-l-folheto{position:relative;width:min(100%,400px);aspect-ratio:3/4;display:grid;align-content:end;gap:12px;padding:26px;overflow:hidden;color:#fffdf8;background:var(--pp-grao),linear-gradient(var(--f),var(--f));box-shadow:var(--pp-n3);transition:background-color var(--pp-leve)}
+.pp-l-folheto>div{position:absolute;inset:0 0 44%} .pp-l-folheto>div svg{width:100%;height:100%} .pp-l-folheto>:not(div){position:relative} .pp-l-folheto h3{font-size:var(--t);line-height:1.05} .pp-l-folheto p{font-size:17px}
+
+/* Mesa de notas mais alta */
+.pp-mural.pp-l-superficie{height:clamp(420px,62dvh,600px)}
+
+/* Conversa e resultado: na tela estreita, um de cada vez */
+.pp-l-parelha{display:grid;gap:var(--pp-l-vao);align-items:start} .pp-l-parelha[data-ver=texto]>:first-child,.pp-l-parelha[data-ver=conversa]>:last-child{display:none}
+.pp-l-dois>aside:first-child:has([data-fecha])>header{display:flex;align-items:center;justify-content:space-between}
+
+/* Tabela que vira fichas na tela estreita. Cada td leva data-rotulo. */
+@container pp-l (max-width:640px){
+  .pp-l-fichas{background:none;box-shadow:none;overflow:visible} .pp-l-fichas :is(table,tbody){display:block}
+  .pp-l-fichas thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .pp-l-fichas tbody tr:not([hidden]){display:grid;gap:2px;padding:14px 16px;border-radius:var(--pp-raio);background:var(--pp-folha-fundo);box-shadow:var(--pp-n1)} .pp-l-fichas tbody tr+tr{margin-top:12px}
+  .pp-l-fichas tbody td{display:flex;justify-content:space-between;gap:16px;padding:4px 0;border:0!important;text-align:right} .pp-l-fichas td::before{content:attr(data-rotulo);color:var(--pp-tinta2);text-align:left}
+  .pp-l-fichas td:first-child{font-weight:700;text-align:left} .pp-l-fichas td:first-child::before{content:none}
+  .pp-l-topo.pp-topo{flex-wrap:wrap;position:relative} .pp-l-topo.pp-topo>nav{margin-left:-8px;width:100%}
+  .pp-l .pp-etapas li{font-size:13px}
+  .pp-l-fichas tfoot{display:block;margin-top:12px} .pp-l-fichas tfoot tr{display:grid;gap:2px;padding:14px 16px;border-radius:var(--pp-raio);background:var(--pp-folha-fundo);box-shadow:var(--pp-n1);border-top:3px double var(--pp-borda)} .pp-l-fichas tfoot td{display:flex;justify-content:space-between;padding:4px 0;border:0}
+  .pp-l-arquivos tbody tr:not([hidden]){grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:14px} .pp-l-arquivos tbody td{grid-column:1} .pp-l-arquivos tbody td:nth-child(2){color:var(--pp-tinta2)} .pp-l-arquivos tbody td:last-child{grid-area:1/2/3/3} .pp-l-arquivos tbody td::before{content:none}
+}
+
+/* Número ímpar no fim ocupa a linha, para não deixar buraco. */
+@container pp-l (max-width:500px){.pp-l-numeros .pp-indicador>strong{font-size:27px;white-space:nowrap} .pp-l-numeros>:last-child:nth-child(odd){grid-column:1/-1}}
+
+@container pp-l (min-width:641px){
+  .pp-l-folga,.pp-l-app{--pp-l-margem:24px}
+  .pp-l-app{grid-template-columns:auto minmax(0,1fr);align-items:start}
+  .pp-l-app>.pp-lateral{display:grid;position:sticky;top:24px;width:70px} .pp-l-app>.pp-lateral span{opacity:0} .pp-l-app>.pp-lateral>[data-pp-recolhe]{display:none}
+  .pp-l-app>.pp-barra{display:none}
+  .pp-l-dois.pp-igual{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pp-l-par{grid-template-columns:minmax(230px,36%) minmax(0,1fr)} .pp-l-par>.pp-l-detalhe,.pp-l-par[data-aberto]>:is(.pp-l-lista,.pp-l-detalhe){display:block} .pp-l-par [data-pp-l-volta]{display:none}
+  .pp-l-recolhe>button{display:none} .pp-l-recolhe::before,.pp-l-recolhe::after{display:none} .pp-l-recolhe>.pp-fole{display:block;visibility:visible} .pp-l-recolhe>.pp-fole>div{overflow:visible;opacity:1;transform:none} .pp-l-recolhe>.pp-fole>div>*{padding:0}
+  .pp-l-versoes[data-ver=duas]{background:none;box-shadow:none;column-gap:24px} .pp-l-versoes[data-ver=duas]::before,.pp-l-versoes[data-ver=duas]::after{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:0;width:calc(50% - 12px);border-radius:var(--pp-raio);background:var(--pp-folha-fundo);box-shadow:var(--pp-n2)} .pp-l-versoes[data-ver=duas]::after{left:auto;right:0}
+  .pp-l-versoes[data-ver=duas]>li{grid-template-columns:repeat(2,minmax(0,1fr));gap:68px;border:0;padding-inline:24px} .pp-l-versoes[data-ver=duas]>li:not([data-mudou])>div+div{display:block} .pp-l-versoes[data-ver=duas]>li:not([data-mudou])>div::before{content:attr(data-rotulo)}
+  .pp-l-tres{grid-template-columns:minmax(0,1fr) 260px} .pp-l-tres>:first-child{grid-column:1/-1}
+}
+@container pp-l (min-width:860px){
+  .pp-l-dois:not(.pp-igual){grid-template-columns:minmax(0,1fr) var(--pp-l-lado,32%)} .pp-l-dois.pp-esquerda:not(.pp-igual){grid-template-columns:var(--pp-l-lado,32%) minmax(0,1fr)}
+  .pp-l-preso{position:sticky;top:24px}
+}
+@container pp-l (min-width:1024px){
+  .pp-l-app>.pp-lateral{width:236px} .pp-l-app>.pp-lateral span{opacity:1} .pp-l-app>.pp-lateral>[data-pp-recolhe]{display:flex}
+  .pp-l-app>.pp-lateral[data-recolhida]{width:70px} .pp-l-app>.pp-lateral[data-recolhida] span{opacity:0}
+  .pp-l-tres{grid-template-columns:200px minmax(0,1fr) 270px} .pp-l-tres>:first-child{grid-column:auto}
+}
+
+@container pp-l (max-width:640px){.pp-l-quadro{grid-auto-flow:row;grid-auto-columns:auto;overflow:visible} .pp-l-quadro>section:not([data-vista]){display:none}}
+@container pp-l (min-width:641px){.pp-l-estreita{display:none} .pp-l-quadro{grid-auto-columns:minmax(180px,1fr)}}
+@container pp-l (max-width:640px){.pp-l-canais>.pp-cartao{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center} .pp-l-canais>.pp-cartao>.pp-botao{grid-area:1/2/3/3}}
+
+@container pp-l (min-width:641px){.pp-l-largo{display:block} .pp-mes.pp-l-largo{display:grid} .pp-l-so-estreita{display:none}}
+
+@container pp-l (min-width:641px){.pp-l .pp-l-caderno{grid-template-columns:repeat(2,minmax(0,1fr))} .pp-l .pp-l-caderno>section{display:grid!important} .pp-l-caderno>section:first-child{box-shadow:inset -26px 0 22px -22px rgb(var(--pp-s)/calc(.3*var(--pp-fs)))} .pp-l-caderno>section+section{box-shadow:inset 26px 0 22px -22px rgb(var(--pp-s)/calc(.2*var(--pp-fs)))}}
+@container pp-l (min-width:860px){.pp-l-telao{grid-template-columns:minmax(0,1fr) 30%} .pp-l-telao header{grid-column:1/-1}}
+
+@container pp-l (min-width:641px){.pp-l-mosaico{grid-template-columns:repeat(4,minmax(0,1fr))} .pp-l-mosaico>:nth-child(1){grid-area:1/1/3/3} .pp-l-mosaico>:nth-child(n+4){grid-column:auto} .pp-l-mosaico>:nth-child(4),.pp-l-mosaico>:nth-child(5),.pp-l-mosaico>:nth-child(6){grid-column:span 2}
+  .pp-l-unica{grid-template-columns:repeat(3,minmax(0,1fr))} .pp-l-unica>header{grid-column:1/-1} .pp-l-unica>[data-largo]{grid-column:span 2} .pp-l-unica>div:not(:nth-child(2),[data-largo]){border-left:1px solid var(--pp-fio)}
+  .pp-l-revista>section{grid-template-columns:repeat(2,minmax(0,1fr));gap:44px} .pp-l-revista>section:nth-of-type(even)>:first-child{order:2}
+  .pp-l-cartaz{grid-template-columns:repeat(2,minmax(0,1fr))} .pp-l-cartaz>header{grid-column:1/-1} .pp-l-cartaz>header>*{grid-area:1/1}  .pp-l-cartaz>header>div{z-index:1;max-width:58%}
+  .pp-l .pp-l-parelha{grid-template-columns:minmax(260px,38%) minmax(0,1fr)} .pp-l .pp-l-parelha>*{display:grid!important}}
+@container pp-l (min-width:860px){.pp-l-dois.pp-l-ajuda{grid-template-columns:minmax(0,1fr) var(--pp-l-lado)} .pp-l-dois.pp-l-ajuda>aside{order:2} .pp-l-dois.pp-l-ajuda[data-so]{grid-template-columns:minmax(0,1fr)}}

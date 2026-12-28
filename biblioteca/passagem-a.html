@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-pp-papel="algodao" data-pp-passagem="folha">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cadernos: passagem entre páginas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Gabarito:wght@600;800&display=swap">
+<link rel="stylesheet" href="paper-ui.css">
+<link rel="stylesheet" href="paper-ui-paginas.css">
+<script src="paper-ui-paginas.js"></script>
+<script>try { document.documentElement.dataset.ppPassagem = sessionStorage.getItem('passagem') || 'folha'; } catch {}</script>
+<style>
+main{max-width:680px;margin:auto;padding:clamp(24px,6vw,64px) 20px;min-height:100dvh;box-sizing:border-box;display:grid;gap:24px;align-content:start}
+.arte{height:clamp(150px,30vw,240px);border-radius:16px;background:var(--pp-grao),linear-gradient(#2a4fa3,#2a4fa3);box-shadow:var(--pp-n2)}
+.pp-segmentado{flex-wrap:wrap}
+</style>
+</head>
+<body class="pp-pagina">
+<main>
+  <div class="arte"></div>
+  <h1 style="font-size:clamp(36px,7vw,56px)">Cadernos</h1>
+  <p style="margin:0">Capa de linho, 120 folhas e costura aparente. Feitos em lotes de vinte.</p>
+  <fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:700;margin-bottom:8px">Passagem</legend><div class="pp-segmentado" id="tipos"><label><input type="radio" name="t" value="folha">Folha</label><label><input type="radio" name="t" value="virar">Virar</label><label><input type="radio" name="t" value="baralho">Baralho</label><label><input type="radio" name="t" value="recorte">Recorte</label><label><input type="radio" name="t" value="tinta">Tinta</label></div></fieldset>
+  <div class="pp-fila"><a class="pp-botao pp-cor" href="passagem-b.html">Ir para Oficinas</a><a class="pp-botao pp-texto" href="index.html#passagem">Biblioteca</a></div>
+</main>
+<script src="paper-ui.js"></script>
+<script>
+const r = document.documentElement; document.querySelector('[value="' + r.dataset.ppPassagem + '"]').checked = true;
+document.querySelector('#tipos').addEventListener('change', e => { r.dataset.ppPassagem = e.target.value; try { sessionStorage.setItem('passagem', e.target.value); } catch {} });
+</script>
+</body>
+</html>

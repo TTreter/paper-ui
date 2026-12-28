@@ -1,0 +1,4 @@
+const {chromium}=require('/opt/node22/lib/node_modules/playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:840,height:430}});await p.goto('file:///tmp/lib/ha.html');await p.focus('#q');
+const t=ms=>p.evaluate(ms=>document.getAnimations().forEach(a=>{a.pause();a.currentTime=ms}),ms);
+for(const [i,ms] of [0,1500].entries()){await t(ms);await p.screenshot({path:`/tmp/lib/ha${i}.png`});console.log(await p.evaluate(()=>{const a=document.querySelector('#sf').getBoundingClientRect(),c=document.querySelector('#sf i').getBoundingClientRect();return[a.left,a.right,c.left,c.right]}))}
+await p.evaluate(()=>document.documentElement.dataset.ppPapel='noite');await p.waitForTimeout(400);await t(1500);await p.screenshot({path:'/tmp/lib/ha2.png'});await b.close()})()

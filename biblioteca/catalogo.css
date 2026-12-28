@@ -1,0 +1,33 @@
+/* Só a página de demonstração. Sua aplicação não precisa deste arquivo. */
+html{scroll-padding-top:20px} body{overflow-x:clip} *{min-width:0}
+.topo{position:relative;z-index:4;isolation:isolate;background:#2a4fa3;color:#fff;padding:clamp(34px,5vw,64px) max(4vw,16px) clamp(56px,6vw,80px)}
+.topo::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--pp-grao)} #recorte{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+[data-pp-papel=noite] .topo{background:#1c356e} [data-pp-papel=noite] #recorte{filter:brightness(.68)}
+.topo>div:not(.rasgo){max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:32px 56px;align-items:center}
+.topo h1{font-size:clamp(40px,5.6vw,64px);font-weight:800;text-shadow:0 -1px 1px rgb(0 0 0/.35),0 1px 0 rgb(255 255 255/.18)} .topo p{margin:14px 0 0;max-width:44ch;font-size:18px} .topo p a{color:inherit;font-weight:700;text-underline-offset:4px}
+#vaga{min-height:380px} #ajustes{padding:22px;border-radius:16px;box-shadow:var(--pp-n4);display:grid;gap:15px} #ajustes h2{font-size:22px} #ajustes fieldset{border:0;margin:0;padding:0} #ajustes legend{font-weight:700;padding:0;margin-bottom:5px} #ajustes .pp-segmentado{width:100%} #ajustes .pp-segmentado label{padding:0 6px;font-size:15px}
+#abre-ajustes{position:fixed;right:16px;bottom:18px;z-index:50;display:none} .longe #abre-ajustes{display:inline-flex}
+.longe #ajustes{position:fixed;z-index:49;right:16px;bottom:88px;width:min(400px,calc(100vw - 32px));max-height:calc(100dvh - 108px);overflow:auto} .longe:not(.painel) #ajustes{opacity:0;visibility:hidden;transform:translateY(14px)} .longe.usou #ajustes{transition:opacity var(--pp-leve),transform var(--pp-leve),visibility 0s} .longe.usou:not(.painel) #ajustes{transition:opacity var(--pp-leve),transform var(--pp-leve),visibility 0s var(--pp-leve)}
+.rasgo{position:absolute;left:0;right:0;top:100%;height:30px;pointer-events:none;filter:drop-shadow(1px 4px 3px rgb(var(--pp-s)/calc(.3*var(--pp-fs))))} .rasgo i{position:absolute;inset:0;background:#cfdcf5} .rasgo i+i{background:var(--pp-grao),linear-gradient(#2a4fa3,#2a4fa3)} [data-pp-papel=noite] .rasgo i{background:#6f86bb} [data-pp-papel=noite] .rasgo i+i{background:var(--pp-grao),linear-gradient(#1c356e,#1c356e)}
+.corpo{max-width:1240px;margin:auto;padding:66px max(16px,0px) 110px;display:grid;grid-template-columns:262px minmax(0,1fr);gap:48px} @media(max-width:1320px){.corpo{padding-inline:max(4vw,16px)}}
+#filtros{position:sticky;top:20px;align-self:start;max-height:calc(100dvh - 40px);overflow:auto;padding:4px 6px 12px;margin:-4px -6px} #filtros h2{font-size:18px;margin:22px 0 8px} #filtros .pp-opcao{width:100%} #filtros .pp-opcao span:last-child{margin-left:auto;color:var(--pp-tinta2);font-variant-numeric:tabular-nums} #conta{margin:14px 0 0;font-weight:700} #limpar{margin:10px 0 0 -12px}
+#lista>section+section{margin-top:64px} #lista>section>h2{font-size:clamp(28px,3.2vw,36px);margin-bottom:24px} #lista>section[hidden],.ex[hidden]{display:none}
+.grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 40px} .ex{display:flex;flex-direction:column;border-top:1px solid var(--pp-fio);padding-top:20px} .ex.largo{grid-column:1/-1}
+.ex>h3{font-size:21px} .ex>p{margin:6px 0 18px;color:var(--pp-tinta2);max-width:60ch} .demo{flex:1} .demo>.pp-botao+.pp-botao{margin-left:10px}
+.pe{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:18px;font-size:14px;color:var(--pp-tinta2);font-variant-numeric:tabular-nums} .pe .pp-botao{margin-left:auto} .pe .pp-botao::after{box-shadow:none}
+.codigo[hidden]{display:none} .codigo{position:relative;margin-top:10px} pre{margin:0;padding:16px 16px 18px;overflow:auto;max-height:340px;border-radius:12px;border:1px solid var(--pp-fio);box-shadow:var(--pp-poco);font:13.5px/1.55 ui-monospace,Consolas,monospace;tab-size:2} .codigo .pp-botao{position:absolute;right:9px;top:9px}
+#nada{padding:44px 24px;text-align:center} #nada h2{font-size:26px;margin-bottom:8px} #nada .pp-botao{margin-top:16px}
+#usar{margin-top:72px} #usar h2{font-size:clamp(28px,3.2vw,36px)} #usar h3{font-size:20px;margin:28px 0 8px} #usar p{max-width:66ch;margin:10px 0}
+@media(max-width:1000px){.topo>div:not(.rasgo){grid-template-columns:minmax(0,1fr)}#vaga{min-height:0}.corpo{grid-template-columns:minmax(0,1fr);gap:34px}#filtros{position:static;max-height:none;overflow:visible}#lista-cat,#lista-uso{display:flex;flex-wrap:wrap;gap:0 24px}#filtros .pp-opcao{width:auto}#filtros .pp-opcao span:last-child{margin-left:-5px}}
+@media(min-width:641px) and (max-width:1000px){html:not(.longe) #ajustes{grid-template-columns:1fr 1fr;gap:16px 28px}html:not(.longe) #ajustes h2{grid-column:1/-1}}
+@media(max-width:640px){.grade{grid-template-columns:minmax(0,1fr)}.ex .pp-segmentado label{padding:0 10px}.ex .pp-mural{height:440px}.ex .pp-mural>.pp-nota{width:134px}}
+
+.codigo>p{margin:0 0 8px;font-size:15px;color:var(--pp-tinta2)} .codigo>p b{color:var(--pp-tinta);overflow-wrap:anywhere}
+
+/* Miniaturas dos layouts */
+.mini{display:block;margin-top:14px;color:var(--pp-cor);font-weight:700;text-decoration:none} .mini img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:var(--pp-n2);transition:transform var(--pp-leve) var(--pp-papel-fino)} .mini:hover img{transform:translateY(-3px)} .mini span{display:inline-flex;align-items:center;min-height:44px}
+
+/* Variações */
+.acoes{display:flex;flex-wrap:wrap;margin-left:auto} .pe .acoes .pp-botao{margin:0} .vars[hidden]{display:none} .vars{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr));gap:34px 32px;margin-top:16px;padding:22px 24px 26px;border-radius:14px;box-shadow:var(--pp-poco)}
+.var{display:flex;flex-direction:column} .var h4{margin:0 0 14px;font:700 16px var(--pp-fonte)} .var .pe{margin-top:8px} .var .pe .pp-botao{margin:0 0 0 -12px} .var.achou h4{color:var(--pp-cor)} .var.achou h4::after{content:"";display:block;width:44px;height:3px;margin-top:4px;border-radius:2px;background:currentColor}
+@media(max-width:640px){.vars{padding:18px 12px;margin-inline:-6px}}

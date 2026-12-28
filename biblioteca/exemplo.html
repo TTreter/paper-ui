@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-pp-papel="algodao">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exemplo de página Paper UI</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Gabarito:wght@600;800&family=Kalam&display=swap">
+<link rel="stylesheet" href="paper-ui.css">
+<style>
+  /* Só a distribuição na tela. Toda a aparência vem do paper-ui.css. */
+  body { min-height: 100dvh }
+  .app { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 32px; max-width: 1240px; margin: auto; padding: 24px 20px 40px }
+  .app > nav { position: sticky; top: 24px; align-self: start }
+  .topo { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; margin: 8px 0 24px }
+  .topo h1 { font-size: 34px }
+  .numeros { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 18px; margin-bottom: 26px }
+  .filtros { display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; margin-bottom: 16px }
+  .filtros .pp-busca { flex: 1 1 220px; max-width: 340px }
+  form { display: grid; gap: 16px }
+  @media (max-width: 760px) { .app { grid-template-columns: minmax(0, 1fr); padding-bottom: 120px } .app > .pp-lateral { display: none } .rodape { position: fixed; inset: auto 12px 12px } }
+  @media (min-width: 761px) { .rodape { display: none } }
+</style>
+</head>
+<body class="pp-pagina">
+<div class="app">
+  <nav class="pp-lateral" aria-label="Seções">
+    <button data-pp-recolhe aria-expanded="true" aria-label="Recolher menu"><svg class="pp-icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Recolher</span></button>
+    <a href="index.html"><svg class="pp-icone" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 11 8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Biblioteca</span></a>
+    <a href="exemplo.html" aria-current="page"><svg class="pp-icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM10 4v16"/></svg><span>Reservas</span></a>
+  </nav>
+  <main>
+    <div class="topo"><h1>Reservas de salas</h1><button class="pp-botao pp-cor" data-pp-abre="#nova">Nova reserva</button></div>
+    <div class="numeros">
+      <div class="pp-indicador"><span>Total</span><strong id="total">4</strong><small>reservas marcadas</small></div>
+      <div class="pp-indicador"><span>Aguardando resposta</span><strong id="espera">1</strong><small>para confirmar</small></div>
+    </div>
+    <div class="filtros">
+      <label class="pp-busca"><span class="pp-oculto">Buscar reserva</span><input class="pp-entrada" type="search" id="busca" placeholder="Buscar por sala ou pessoa"><button type="button" data-pp-limpa aria-label="Limpar busca"></button></label>
+      <div class="pp-segmentado" id="situacao" role="radiogroup" aria-label="Situação">
+        <label><input type="radio" name="sit" value="" checked> Todas</label>
+        <label><input type="radio" name="sit" value="ok"> Confirmadas</label>
+        <label><input type="radio" name="sit" value="atencao"> Pendentes</label>
+      </div>
+    </div>
+    <div class="pp-tabela"><table>
+      <thead><tr><th aria-sort="ascending"><button>Data</button></th><th aria-sort="none"><button>Sala</button></th><th aria-sort="none"><button>Pessoa</button></th><th>Situação</th></tr></thead>
+      <tbody id="linhas"></tbody>
+    </table></div>
+    <p class="pp-suave" style="margin-top:14px">Dados fictícios. Nada é enviado nem guardado.</p>
+  </main>
+</div>
+<nav class="pp-barra rodape" aria-label="Seções no celular">
+  <a href="index.html"><span><svg viewBox="0 0 24 24" class="pp-icone" aria-hidden="true"><path d="m4 11 8-7 8 7v9h-5v-6H9v6H4z"/></svg></span>Biblioteca</a>
+  <a href="exemplo.html" aria-current="page"><span><svg viewBox="0 0 24 24" class="pp-icone" aria-hidden="true"><path d="M6 4h12v16H6zM10 4v16"/></svg></span>Reservas</a>
+</nav>
+
+<dialog class="pp-modal" id="nova" aria-labelledby="nova-t">
+  <h2 id="nova-t">Nova reserva</h2>
+  <form id="form">
+    <div class="pp-campo"><label for="pessoa">Quem vai usar</label><input class="pp-entrada" id="pessoa" name="pessoa" required></div>
+    <div class="pp-campo"><label for="sala">Sala</label><div class="pp-selecao"><select class="pp-entrada" id="sala" name="sala"><option>Sala Linho</option><option>Sala Kraft</option><option>Sala Vergê</option></select></div></div>
+    <div class="pp-campo"><span>Dia</span><div class="pp-calendario"><input type="hidden" name="data"></div></div>
+    <div class="pp-acoes"><button type="button" class="pp-botao" data-pp-fecha>Cancelar</button><button class="pp-botao pp-cor">Reservar</button></div>
+  </form>
+</dialog>
+
+<script src="paper-ui.js"></script>
+<script>
+const daqui = n => { const d = new Date(); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const reservas = [['Sala Linho', 'Ana Lima', 1, 'ok'], ['Sala Kraft', 'Rui Costa', 2, 'atencao'], ['Sala Linho', 'Marta Sá', 3, 'ok'], ['Sala Vergê', 'João Pires', 5, 'ok']].map(([sala, pessoa, n, sit]) => ({ sala, pessoa, data: daqui(n), sit }));
+const el = id => document.getElementById(id);
+const celula = (linha, texto, valor) => { const c = linha.insertCell(); c.textContent = texto; if (valor) c.dataset.valor = valor; return c; };
+function mostra() {
+  const q = el('busca').value.toLowerCase(), s = document.querySelector('[name=sit]:checked').value;
+  el('linhas').replaceChildren();
+  reservas.filter(r => (!s || r.sit === s) && `${r.sala} ${r.pessoa}`.toLowerCase().includes(q)).sort((a, b) => a.data.localeCompare(b.data)).forEach(r => {
+    const l = el('linhas').insertRow(); celula(l, r.data.split('-').reverse().join('/'), r.data); celula(l, r.sala); celula(l, r.pessoa);
+    const t = document.createElement('span'); t.className = 'pp-selo'; t.dataset.tipo = r.sit; t.textContent = r.sit === 'ok' ? 'Confirmada' : 'Pendente'; l.insertCell().append(t);
+  });
+  el('total').textContent = reservas.length; el('espera').textContent = reservas.filter(r => r.sit === 'atencao').length;
+}
+el('busca').addEventListener('input', mostra); el('situacao').addEventListener('change', mostra); mostra();
+el('form').addEventListener('submit', e => {
+  e.preventDefault(); const f = new FormData(e.target);
+  if (!f.get('data')) return PaperUI.aviso('Escolha o dia no calendário', { tipo: 'atencao' });
+  const r = { sala: f.get('sala'), pessoa: f.get('pessoa'), data: f.get('data'), sit: 'atencao' };
+  reservas.push(r); mostra(); PaperUI.fechar('#nova'); e.target.reset();
+  PaperUI.aviso('Reserva criada', { tipo: 'ok', acao: 'Desfazer', aoAgir() { reservas.splice(reservas.indexOf(r), 1); mostra(); } });
+});
+</script>
+</body>
+</html>

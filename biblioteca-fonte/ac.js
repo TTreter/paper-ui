@@ -1,0 +1,21 @@
+const {chromium}=require('/opt/node22/lib/node_modules/playwright');(async()=>{const b=await chromium.launch({proxy:{server:process.env.HTTPS_PROXY}});const p=await b.newPage({viewport:{width:1300,height:900}});p.on('pageerror',e=>console.log('ERRO',e.message));await p.goto('file:///mnt/project-files/biblioteca/index.html');await p.waitForTimeout(500);
+const t=async(n,f)=>{try{const r=await f();console.log(n,r===undefined?'':JSON.stringify(r))}catch(e){console.log('FALHA',n,e.message.split('\n')[0])}};
+const D=async(id,arq)=>{await p.locator('#'+id).screenshot({path:'/tmp/lib/x-'+arq+'.jpg',type:'jpeg'})};
+const c=(s)=>p.locator(s).first();
+await t('roda',()=>p.evaluate(()=>[...document.querySelectorAll('#roda .pp-roda')].map(o=>[o.dataset.valor,o.dataset.indice,o.scrollTop])));
+await t('curtir',async()=>{await c('#curtir button').click();return c('#curtir [data-conta]').textContent()});
+for(const [id,s] of [['leque','.pp-leque>button'],['radial','.pp-radial>button'],['reacoes','.pp-reacoes>button'],['paleta','.pp-paleta>button'],['transforma','button'],['cordao','.pp-cordao'],['ceu','input'],['gato','input'],['tampa','.pp-tampa>button']]) await t(id,async()=>{await c(`#${id} .demo ${s}`).click();await p.waitForTimeout(id=='transforma'?700:450);await D(id,id)});
+await t('segurar',async()=>{const x=await c('#segurar .demo button').boundingBox()||{};await c('#segurar .demo button').hover();await p.mouse.down();await p.waitForTimeout(700);await D('segurar','segurar');await p.waitForTimeout(1000);await p.mouse.up();return p.evaluate(()=>document.querySelector('[class*=pp-aviso]')?.textContent)});
+await t('deslizar',async()=>{await c('#deslizar .demo').scrollIntoViewIfNeeded();const q=await c('#deslizar .pp-deslizar').boundingBox();await p.mouse.move(q.x+30,q.y+30);await p.mouse.down();await p.mouse.move(q.x+q.width-10,q.y+30,{steps:6});await p.mouse.up();await p.waitForTimeout(300);await D('deslizar','deslizar');return c('#deslizar .pp-deslizar span').textContent()});
+await t('adicionar',async()=>{await c('#adicionar .pp-botao').click();await p.waitForTimeout(300);const v=await c('#adicionar input').inputValue();await c('#adicionar [data-pp-passo="-1"]').click();return [v,await p.evaluate(()=>'aberto' in document.querySelector('.pp-adicionar').dataset)]});
+await t('contexto',async()=>{await c('#contexto .pp-cavado').click({button:'right',position:{x:200,y:20}});await p.waitForTimeout(200);await p.screenshot({path:'/tmp/lib/x-contexto.jpg'});await p.keyboard.press('Escape');return p.evaluate(()=>document.querySelectorAll('.pp-contexto[data-aberto]').length)});
+await t('massa',async()=>{await p.locator('#lote input').nth(1).check();const a=await c('.pp-massa [data-conta]').textContent();await c('[data-pp-desmarca]').click();return [a,await p.evaluate(()=>'aberto' in document.querySelector('.pp-massa').dataset)]});
+await t('assistente',async()=>{await c('[data-pp-vai="1"]').click();await c('[data-pp-vai="1"]').click();return c('[data-pp-vai="1"]').textContent()});
+await t('todos',async()=>{await c('#mae').click();return p.evaluate(()=>[document.querySelectorAll('#filhos :checked').length,document.querySelector('[data-conta-de]').textContent])});
+await t('arvore',async()=>{await p.locator('#arvore ul input').nth(1).check();return p.evaluate(()=>[ar1.checked,ar1.indeterminate])});
+await t('transfer',async()=>{await c('[data-pp-leva="1"]').click();return p.evaluate(()=>[...document.querySelectorAll('.pp-transferencia ul')].map(u=>u.children.length))});
+await t('sugestoes',async()=>{await c('#sugestoes .pp-sugestoes button').click();return c('#sug').inputValue()});
+await t('roda2',async()=>{await c('#roda .pp-roda').focus();await p.keyboard.press('ArrowDown');return c('#roda .pp-roda').getAttribute('data-valor')});
+await t('carta',async()=>{await c('#carta-botao button').hover();await p.waitForTimeout(400);await D('carta-botao','carta')});
+await t('aviao',async()=>{await c('#aviao .demo button').click();await p.waitForTimeout(480);await D('aviao','aviao')});
+await b.close()})()

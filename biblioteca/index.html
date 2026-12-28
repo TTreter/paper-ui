@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-pp-papel="algodao">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biblioteca Paper UI</title>
+<meta name="claude:search" content="Biblioteca de elementos de interface com textura de papel, em português. Reúne 373 elementos e animações que funcionam, em sete categorias, com centenas de variações e dezenas de layouts prontos, com busca, filtros e código para copiar. A pessoa troca o papel, o ritmo das animações e a força do grão. Visual de papel recortado em azul carbono, também conhecido como UI kit, design system ou tema CSS de papel.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Gabarito:wght@600;800&family=Kalam:wght@400;700&display=swap">
+<link rel="stylesheet" href="paper-ui.css">
+<link rel="stylesheet" href="paper-ui-acoes.css">
+<link rel="stylesheet" href="paper-ui-entrada.css">
+<link rel="stylesheet" href="paper-ui-estrutura.css">
+<link rel="stylesheet" href="paper-ui-dados.css">
+<link rel="stylesheet" href="paper-ui-papel.css">
+<link rel="stylesheet" href="paper-ui-pecas.css">
+<link rel="stylesheet" href="paper-ui-animacoes.css">
+<link rel="stylesheet" href="paper-ui-paginas.css">
+<link rel="stylesheet" href="paper-ui-variacoes.css">
+<link rel="stylesheet" href="paper-ui-variacoes-acoes.css">
+<link rel="stylesheet" href="catalogo.css">
+</head>
+<body class="pp-pagina">
+<header class="topo">
+  <svg id="recorte" aria-hidden="true"></svg>
+  <div>
+    <div><h1>Paper UI</h1><p>Uma biblioteca de elementos de papel para páginas e aplicações. Teste aqui, abra as variações, copie o código e ajuste o tema por variáveis.</p><p><a href="#usar">Como usar</a> &nbsp; <a href="layouts.html">Ver os layouts</a> &nbsp; <a href="exemplo.html">Ver uma página pronta</a></p></div>
+    <div id="vaga"><div id="ajustes" class="pp-papel" role="group" aria-labelledby="t-aj">
+      <h2 id="t-aj">Teste o tema</h2>
+      <fieldset><legend>Papel</legend><div class="pp-segmentado" id="s-papel"><label><input type="radio" name="papel" value="algodao" checked>Algodão</label><label><input type="radio" name="papel" value="azul">Azul</label><label><input type="radio" name="papel" value="kraft">Kraft</label><label><input type="radio" name="papel" value="noite">Noite</label></div></fieldset>
+      <fieldset><legend>Ritmo das animações</legend><div class="pp-segmentado" id="s-ritmo"><label><input type="radio" name="ritmo" value="1.4">Calmo</label><label><input type="radio" name="ritmo" value="1" checked>Proposto</label><label><input type="radio" name="ritmo" value="0.7">Ágil</label><label><input type="radio" name="ritmo" value="4">Câmera lenta</label></div></fieldset>
+      <div><div class="pp-rotulo"><label for="grao">Força do grão</label><output for="grao"></output></div><span class="pp-slider"><input type="range" id="grao" value="50" data-unidade="%"><i></i></span></div>
+      <label class="pp-opcao"><input class="pp-chave" type="checkbox" role="switch" id="calmo">Movimento reduzido</label>
+    </div></div>
+  </div>
+  <div class="rasgo"></div>
+</header>
+<button class="pp-botao pp-cor pp-flutuante" id="abre-ajustes" aria-expanded="false" aria-controls="ajustes" data-pp-manual><svg class="pp-icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg>Tema</button>
+
+<div class="corpo">
+  <aside id="filtros" role="search" aria-label="Buscar e filtrar elementos">
+    <label class="pp-oculto" for="busca">Buscar por nome ou categoria</label>
+    <span class="pp-busca"><input class="pp-entrada" type="search" id="busca" placeholder="Nome ou categoria" autocomplete="off"><button type="button" data-pp-limpa aria-label="Limpar busca"></button></span>
+    <p id="conta" role="status"></p>
+    <h2 id="h-cat">Categoria</h2><div id="lista-cat" role="group" aria-labelledby="h-cat"></div>
+    <h2 id="h-uso">Mostrar só</h2><div id="lista-uso" role="group" aria-labelledby="h-uso"></div>
+    <button class="pp-botao pp-texto" id="limpar" hidden>Limpar busca e filtros</button>
+  </aside>
+  <div>
+    <main id="lista"></main>
+    <div id="nada" class="pp-cavado" hidden><h2>Nenhum elemento encontrado</h2><p>Tente outra palavra ou retire um filtro.</p><button class="pp-botao" id="limpar2">Limpar busca e filtros</button></div>
+    <section id="usar">
+      <h2>Como usar</h2>
+      <p>Copie <strong>paper-ui.css</strong> e <strong>paper-ui.js</strong> para o seu projeto. Eles trazem o tema e os 51 elementos mais comuns. Os outros vêm em sete pares de arquivos: <strong>acoes</strong>, <strong>entrada</strong>, <strong>estrutura</strong>, <strong>dados</strong>, <strong>papel</strong>, <strong>pecas</strong> e <strong>animacoes</strong>. Carregue só os que usar; o "Ver código" de cada elemento diz quais são. Os elementos com "Só CSS" dispensam o JavaScript.</p>
+      <pre id="c-inst"></pre>
+      <h3>Variações</h3>
+      <p>Uma variação é uma classe a mais no elemento, sempre com o começo <strong>pp-v-</strong>, como em <strong>pp-botao pp-v-costura</strong>. As do núcleo ficam em <strong>paper-ui-variacoes.css</strong> e as de botões, menus e escolhas em <strong>paper-ui-variacoes-acoes.css</strong>, carregados depois dos outros. Poucas precisam também do <strong>.js</strong> de mesmo nome, e o "Ver código" avisa quais.</p>
+      <h3>Layouts</h3>
+      <p>Os <a href="layouts.html">layouts</a> usam <strong>paper-ui-layouts.css</strong> e <strong>paper-ui-layouts.js</strong>, além dos módulos indicados em cada um. Carregue-os por último.</p>
+      <h3>Trocar o tema</h3>
+      <p>O papel vale para a página inteira ou só para um trecho. Use <strong>auto</strong> para seguir o modo claro ou escuro do sistema.</p>
+      <pre id="c-tema"></pre>
+      <h3>Aplicações com React, Vue ou conteúdo dinâmico</h3>
+      <p>Elementos inseridos depois são reconhecidos sozinhos. Os controles usam campos nativos, então <strong>input</strong> e <strong>change</strong> funcionam como sempre. Ao mudar um valor por código, chame <strong>PaperUI.atualizar(elemento)</strong>.</p>
+      <pre id="c-app"></pre>
+      <p class="pp-suave">Os textos, nomes e números dos exemplos são fictícios.</p>
+    </section>
+  </div>
+</div>
+<script src="paper-ui.js"></script>
+<script src="paper-ui-acoes.js"></script>
+<script src="paper-ui-entrada.js"></script>
+<script src="paper-ui-estrutura.js"></script>
+<script src="paper-ui-dados.js"></script>
+<script src="paper-ui-papel.js"></script>
+<script src="paper-ui-pecas.js"></script>
+<script src="paper-ui-animacoes.js"></script>
+<script src="paper-ui-paginas.js"></script>
+<script src="paper-ui-variacoes.js"></script>
+<script src="paper-ui-variacoes-acoes.js"></script>
+<script src="elementos.js"></script>
+<script src="elementos-acoes.js"></script>
+<script src="elementos-entrada.js"></script>
+<script src="elementos-estrutura.js"></script>
+<script src="elementos-dados.js"></script>
+<script src="elementos-papel.js"></script>
+<script src="elementos-pecas.js"></script>
+<script src="elementos-animacoes.js"></script>
+<script src="elementos-layouts.js"></script>
+<script src="variacoes.js"></script>
+<script src="variacoes-acoes.js"></script>
+<script src="catalogo.js"></script>
+</body>
+</html>

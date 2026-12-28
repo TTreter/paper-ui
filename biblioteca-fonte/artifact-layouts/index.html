@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-pp-papel="algodao">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layouts Paper UI</title>
+<meta name="claude:search" content="Layouts prontos com textura de papel para dashboards, sistemas e sites, em português. A pessoa escolhe um layout, vê como ele fica em celular, tablet e computador, testa os elementos e copia o código. Também conhecido como templates, page layouts ou modelos de página.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Gabarito:wght@600;800&family=Kalam:wght@400;700&display=swap">
+<link rel="stylesheet" href="paper-ui.css">
+<link rel="stylesheet" href="paper-ui-acoes.css">
+<link rel="stylesheet" href="paper-ui-entrada.css">
+<link rel="stylesheet" href="paper-ui-estrutura.css">
+<link rel="stylesheet" href="paper-ui-dados.css">
+<link rel="stylesheet" href="paper-ui-papel.css">
+<link rel="stylesheet" href="paper-ui-layouts.css">
+<style>
+/* Só o visualizador. Sua aplicação não precisa disto. */
+*{min-width:0} #lado,#area,#fundo{box-sizing:border-box} body{min-height:100dvh;display:grid;grid-template-columns:270px minmax(0,1fr)}
+#lado{--pp-cama2:#23438c;--pp-borda:#a9c0ee;--pp-cor:#fff;background:var(--pp-grao),linear-gradient(#2a4fa3,#2a4fa3);color:#fff;padding:24px 18px;position:sticky;top:0;height:100dvh;overflow:auto}
+[data-pp-papel=noite] #lado{background:var(--pp-grao),linear-gradient(#1c356e,#1c356e)}
+#lado h1{font-size:32px;margin-bottom:6px} #lado>p{margin:0 0 18px;line-height:1.4} #lado h2{font-size:17px;margin:20px 0 6px;padding-inline:12px}
+#volta{display:inline-block;padding:10px 12px;color:#fff;font-weight:700;text-underline-offset:4px} #lista a{display:block;padding:11px 12px;border-radius:10px;color:#fff;text-decoration:none;line-height:1.3} #lista a:hover{background:rgb(255 255 255/.12)}
+#lista a[aria-current]{background:#f7cf58;color:#2b2720;font-weight:700;box-shadow:0 2px 5px rgb(0 0 0/.35)} #lado a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#area{padding:20px clamp(12px,2.4vw,32px) 24px;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:14px;height:100dvh}
+#barra{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between} #barra>div:first-child{flex:1 1 300px} #nome{font-size:28px} #desc{margin:4px 0 0;max-width:64ch}
+#ops{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center} #ops .pp-segmentado label{padding:0 12px;min-height:44px}
+#fundo{display:grid;justify-items:center;min-height:0;border-radius:18px;background:var(--pp-grao),linear-gradient(var(--pp-cama2),var(--pp-cama2));box-shadow:var(--pp-poco);padding:16px;overflow:hidden}
+#palco{height:100%;overflow:auto;border-radius:12px;background:var(--pp-grao),linear-gradient(var(--pp-cama),var(--pp-cama));box-shadow:var(--pp-n3);scroll-behavior:smooth}
+#codigo{max-height:38dvh;overflow:auto;border-radius:12px;box-shadow:var(--pp-n2)} #codigo pre{margin:0;padding:16px;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere} #codigo>div{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 16px 0}
+@media(max-width:900px){body{display:block} #lado{position:static;height:auto;padding:16px} #lado>p,#lista h2{display:none} #lado h1{font-size:26px} #lista{display:flex;gap:6px;overflow-x:auto} #lista a{flex:none} #area{height:auto;display:block} #area>*+*{margin-top:14px} #fundo{height:80dvh} }
+@media(max-width:600px){#larguras{display:none} #fundo{padding:0;border-radius:12px;height:82dvh}}
+@media(prefers-reduced-motion:reduce){#palco{scroll-behavior:auto}}
+</style>
+</head>
+<body class="pp-pagina">
+<aside id="lado"><h1>Layouts</h1><p>Páginas inteiras montadas com os elementos da Paper UI.</p><a id="volta" href="https://claude.ai/artifact/LrdiYUmf174tPFbzGPvzUK">Biblioteca de elementos</a><nav id="lista" aria-label="Layouts"></nav></aside>
+<main id="area">
+  <div id="barra"><div><h2 id="nome" tabindex="-1"></h2><p id="desc"></p></div>
+    <div id="ops">
+      <div class="pp-segmentado" id="larguras" role="radiogroup" aria-label="Largura"><label><input type="radio" name="larg" value="390">Celular</label><label><input type="radio" name="larg" value="820">Tablet</label><label><input type="radio" name="larg" value="1240" checked>Computador</label></div>
+      <span class="pp-selecao"><select class="pp-entrada" id="papel" aria-label="Papel"><option value="algodao">Algodão</option><option value="azul">Azul</option><option value="kraft">Kraft</option><option value="noite">Noite</option></select></span>
+      <button class="pp-botao" id="ver" aria-expanded="false" aria-controls="codigo" data-pp-manual>Ver código</button>
+    </div></div>
+  <section id="codigo" class="pp-papel" hidden aria-label="Código do layout"><div><span id="usa"></span><button class="pp-botao pp-pequeno" id="copiar">Copiar</button></div><pre tabindex="0"><code></code></pre></section>
+  <div id="fundo"><div id="palco" tabindex="0" role="region" aria-label="Prévia do layout"></div></div>
+  <p class="pp-suave" style="margin:0;font-size:15px">Nomes, textos e números são fictícios. Nada é enviado.</p>
+</main>
+<script src="paper-ui.js"></script>
+<script src="paper-ui-acoes.js"></script>
+<script src="paper-ui-entrada.js"></script>
+<script src="paper-ui-estrutura.js"></script>
+<script src="paper-ui-dados.js"></script>
+<script src="paper-ui-papel.js"></script>
+<script src="paper-ui-layouts.js"></script>
+<script>const ELEMENTOS = [], CATEGORIAS = {}, modulo = (m, c, l) => ELEMENTOS.push(...l.map(e => ({ m, c, ...e })));</script>
+<script src="elementos-layouts.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s), palco = $('#palco'), codigo = $('#codigo code');
+$('#lista').innerHTML = [...new Set(ELEMENTOS.map(e => e.g))].map(g => `<h2>${g}</h2>${ELEMENTOS.filter(e => e.g === g).map(e => `<a href="#${e.id}">${e.n}</a>`).join('')}`).join('');
+// O palco tem a largura escolhida e encolhe para caber, como uma maquete.
+const mede = () => { const f = $('#fundo'), cabe = f.clientWidth - parseFloat(getComputedStyle(f).paddingLeft) * 2, l = innerWidth <= 600 ? cabe : +$('[name=larg]:checked').value, z = Math.min(1, cabe / l); palco.style.width = l + 'px'; palco.style.zoom = z; };
+const mostra = foco => {
+  const e = ELEMENTOS.find(e => '#' + e.id === location.hash) || ELEMENTOS[0];
+  document.querySelectorAll('#lista a').forEach(a => { const s = a.hash === '#' + e.id; s ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); if (s && innerWidth <= 900) $('#lista').scrollTo({ left: a.offsetLeft - 20 }); });
+  $('#nome').textContent = e.n; $('#desc').textContent = e.d; codigo.textContent = e.h.trim();
+  $('#usa').textContent = 'Usa paper-ui, ' + [...e.a, 'layouts'].map(m => 'paper-ui-' + m).join(', ') + ' (.css e .js)';
+  palco.innerHTML = e.h; palco.scrollTop = 0; mede();
+  palco.querySelectorAll('script').forEach(s => { const n = document.createElement('script'); n.textContent = s.textContent; s.replaceWith(n); });
+  if (foco) $('#nome').focus({ preventScroll: true });
+};
+addEventListener('hashchange', () => mostra(true)); addEventListener('resize', mede); $('#larguras').addEventListener('change', mede);
+palco.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; e.preventDefault(); const alvo = palco.querySelector(a.getAttribute('href')?.match(/^#l-/) ? a.getAttribute('href') : null); if (alvo) palco.scrollTop += (alvo.getBoundingClientRect().top - palco.getBoundingClientRect().top) / (+palco.style.zoom || 1) - 20; });
+// Botão sem função no exemplo: se nada muda na página depois do clique, avisa em vez de ficar mudo.
+palco.addEventListener('click', e => {
+  const b = e.target.closest('button:not(:disabled),a[href]'); if (!b || b.hash && document.getElementById(b.hash.slice(1))) return; let mudou = false;
+  const o = new MutationObserver(() => mudou = true); o.observe(document.body, { subtree: true, childList: true, attributes: true, characterData: true });
+  const y = palco.scrollTop; setTimeout(() => { o.disconnect(); if (!mudou && palco.scrollTop === y && b.isConnected) PaperUI.aviso(`"${b.textContent.trim() || b.ariaLabel}" não leva a lugar nenhum neste exemplo.`, { tempo: 3000 }); }, 350);
+}, true);
+$('#papel').addEventListener('change', e => PaperUI.tema({ papel: e.target.value }));
+$('#ver').onclick = () => { const c = $('#codigo'); c.hidden = !c.hidden; $('#ver').setAttribute('aria-expanded', !c.hidden); $('#ver').textContent = c.hidden ? 'Ver código' : 'Ocultar código'; $('#area').style.gridTemplateRows = c.hidden ? 'auto minmax(0,1fr) auto' : ''; };
+$('#area').style.gridTemplateRows = 'auto minmax(0,1fr) auto';
+$('#copiar').onclick = async () => { try { await navigator.clipboard.writeText(codigo.textContent); PaperUI.aviso('Código copiado', { tipo: 'ok', tempo: 2500 }); } catch { getSelection().selectAllChildren(codigo); PaperUI.aviso('O código ficou selecionado, use Ctrl+C.', { tipo: 'atencao' }); } };
+mostra();
+}
+</script>
+</body>
+</html>

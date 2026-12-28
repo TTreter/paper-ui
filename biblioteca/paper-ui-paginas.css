@@ -1,0 +1,24 @@
+/* Paper UI: passagem entre páginas do mesmo site, sem framework. Coloque este arquivo e o paper-ui-paginas.js no <head> das duas páginas:
+   <html data-pp-passagem="folha"> com folha, virar, baralho, recorte ou tinta (esmaecer).
+   Um elemento com o mesmo view-transition-name nas duas páginas viaja de uma para a outra.
+   Navegador sem suporte troca de página normalmente. */
+@view-transition{navigation:auto}
+::view-transition{background:var(--pp-cama2,#e9e0cf)}
+::view-transition-group(*){animation-duration:calc(420ms*var(--pp-ritmo,1));animation-timing-function:cubic-bezier(.3,0,.2,1)}
+::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal;animation:calc(420ms*var(--pp-ritmo,1)) cubic-bezier(.2,.7,.3,1) both;transform-origin:0 50%}
+@keyframes pp-pg-entra{from{transform:translateX(100%)}} @keyframes pp-pg-recua{to{transform:translateX(-12%);filter:brightness(.88)}}
+@keyframes pp-pg-sai{to{transform:translateX(100%)}} @keyframes pp-pg-volta{from{transform:translateX(-12%);filter:brightness(.88)}}
+@keyframes pp-pg-vira{to{transform:perspective(2200px) rotateY(-92deg);filter:brightness(.72)}} @keyframes pp-pg-desvira{from{transform:perspective(2200px) rotateY(-92deg);filter:brightness(.72)}}
+@keyframes pp-pg-assenta{from{filter:brightness(.88)}}
+@keyframes pp-pg-tira{45%{transform:translateX(70%) rotate(3deg);z-index:2}46%{z-index:0}to{transform:scale(.94);z-index:0}} @keyframes pp-pg-sobe{from{transform:scale(.95)}}
+@keyframes pp-pg-abre{from{clip-path:circle(0% at var(--pp-x,50%) var(--pp-y,50%))}to{clip-path:circle(142% at var(--pp-x,50%) var(--pp-y,50%))}}
+@keyframes pp-pg-surge{from{opacity:0}} @keyframes pp-pg-apaga{to{opacity:0}} @keyframes pp-pg-fica{from{opacity:1}to{opacity:1}}
+[data-pp-passagem=folha]::view-transition-old(root){animation-name:pp-pg-recua} [data-pp-passagem=folha]::view-transition-new(root){animation-name:pp-pg-entra;z-index:1}
+[data-pp-passagem=folha][data-pp-volta]::view-transition-old(root){animation-name:pp-pg-sai;z-index:1} [data-pp-passagem=folha][data-pp-volta]::view-transition-new(root){animation-name:pp-pg-volta;z-index:0}
+[data-pp-passagem=virar]::view-transition-old(root){animation-name:pp-pg-vira;animation-timing-function:cubic-bezier(.4,0,.6,1);animation-duration:calc(520ms*var(--pp-ritmo,1));z-index:1} [data-pp-passagem=virar]::view-transition-new(root){animation-name:pp-pg-assenta;z-index:0}
+[data-pp-passagem=virar][data-pp-volta]::view-transition-old(root){animation-name:pp-pg-fica;z-index:0} [data-pp-passagem=virar][data-pp-volta]::view-transition-new(root){animation-name:pp-pg-desvira;animation-duration:calc(520ms*var(--pp-ritmo,1));z-index:1}
+[data-pp-passagem=baralho]::view-transition-old(root){animation-name:pp-pg-tira;animation-duration:calc(560ms*var(--pp-ritmo,1));z-index:2;transform-origin:50% 50%} [data-pp-passagem=baralho]::view-transition-new(root){animation-name:pp-pg-sobe;z-index:1;transform-origin:50% 50%}
+[data-pp-passagem=recorte]::view-transition-old(root){animation-name:pp-pg-fica} [data-pp-passagem=recorte]::view-transition-new(root){animation-name:pp-pg-abre;animation-duration:calc(560ms*var(--pp-ritmo,1));z-index:1}
+[data-pp-passagem=tinta]::view-transition-old(root){animation-name:pp-pg-apaga;animation-duration:calc(140ms*var(--pp-ritmo,1))} [data-pp-passagem=tinta]::view-transition-new(root){animation-name:pp-pg-surge;animation-duration:calc(240ms*var(--pp-ritmo,1))}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+[data-pp-calmo=sim]::view-transition-group(*),[data-pp-calmo=sim]::view-transition-old(*),[data-pp-calmo=sim]::view-transition-new(*){animation:none!important}

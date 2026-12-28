@@ -1,0 +1,17 @@
+const {chromium}=require('/opt/node22/lib/node_modules/playwright');(async()=>{const b=await chromium.launch({proxy:{server:process.env.HTTPS_PROXY}});const p=await b.newPage({viewport:{width:1300,height:900}});p.setDefaultTimeout(4000);p.on('pageerror',e=>console.log('ERRO',e.message));
+await p.goto('file:///mnt/project-files/biblioteca/index.html');await p.waitForTimeout(500);const ev=(f,a)=>p.evaluate(f,a),w=t=>p.waitForTimeout(t);
+const T=async(n,f)=>{try{const r=await f();console.log(r===true?'ok ':'?? ',n,r===true?'':JSON.stringify(r))}catch(e){console.log('XX ',n,e.message.split('\n')[0])}};
+const box=async s=>{const l=p.locator(s).first();await l.evaluate(e=>e.scrollIntoView({block:'center'}));await w(250);return l.boundingBox()};
+const arr=async(x,y,a,c,n=6)=>{await p.mouse.move(x,y);await p.mouse.down();await p.mouse.move(a,c,{steps:n});await p.mouse.up()};
+await T('arranca',async()=>{await box('[data-pp-arranca]');await p.click('[data-pp-arranca]');await w(700);return await ev(()=>document.querySelector('.pp-bloco-notas').children.length==3)});
+await T('figurinha',async()=>{const r=await box('.pp-figurinha');await arr(r.x+40,r.y+40,r.x+90,r.y+90);return await ev(()=>document.querySelector('.pp-figurinha').p)});
+await T('rasgue',async()=>{const r=await box('.pp-tirinha');await arr(r.x+20,r.y+30,r.x+80,r.y+30);const a=await ev(()=>'rasgado' in document.querySelector('#rg1').dataset);await w(300);await arr(r.x+20,r.y+30,r.x+240,r.y+30);await w(300);const c=await ev(()=>'rasgado' in document.querySelector('#rg1').dataset);await p.click('.pp-aviso >> text=Desfazer');return !a&&c&&await ev(()=>!('rasgado' in document.querySelector('#rg1').dataset))});
+await T('rasgue teclado',async()=>{await p.focus('.pp-tirinha');await p.keyboard.press('Enter');await p.keyboard.press('Enter');return await ev(()=>'rasgado' in document.querySelector('#rg1').dataset)});
+await T('raspa',async()=>{const r=await box('.pp-raspadinha');await p.mouse.move(r.x+10,r.y+15);await p.mouse.down();for(let y=15;y<125;y+=22){await p.mouse.move(r.x+290,r.y+y,{steps:3});await p.mouse.move(r.x+10,r.y+y+11,{steps:3})}await p.mouse.up();return await ev(()=>'aberta' in document.querySelector('#ra1').dataset)});
+await T('bifolha/leque',async()=>{for(const s of ['.pp-bifolha.pp-tenda','.pp-leque-papel','.pp-porta-dupla']){await box(s);await p.click(s)}await w(900);await p.locator('#bifolha').screenshot({path:'/tmp/lib/q1.png'});await p.locator('#leporelo').screenshot({path:'/tmp/lib/q2.png'});await p.locator('#porta-dupla').screenshot({path:'/tmp/lib/q3.png'});return true});
+await T('central remove',async()=>{await box('.pp-central');await p.click('.pp-central .pp-x');await w(700);return await ev(()=>document.querySelectorAll('.pp-central li').length==2&&document.querySelector('[data-conta]').textContent.trim())});
+await T('paleta',async()=>{const b=p.locator('#paleta .demo button').first();await box('#paleta');await b.click();await w(500);await p.screenshot({path:'/tmp/lib/q4.png'});return true});
+await T('contexto',async()=>{await box('#contexto');await p.locator('#contexto .demo>*').first().click({button:'right'});await w(400);await p.screenshot({path:'/tmp/lib/q5.png'});return true});
+await box('#traco');await w(700);await p.locator('#traco').screenshot({path:'/tmp/lib/q6.png'});
+console.log('dup',await ev(()=>[...document.querySelectorAll('[id]')].map(x=>x.id).filter((x,i,a)=>a.indexOf(x)!=i)),await ev(()=>ELEMENTOS.length+' '+JSON.stringify(ELEMENTOS.reduce((a,e)=>(a[e.c]=(a[e.c]||0)+1,a),{}))));
+await b.close()})()

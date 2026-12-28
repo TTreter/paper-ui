@@ -1,0 +1,76 @@
+/* Paper UI: transições e animações. Carregue depois do paper-ui.css. Todas as classes começam com pp-an-. */
+
+/* ---------- Troca de telas ---------- */
+.pp-an-palco{position:relative;display:grid;grid-template-columns:minmax(0,1fr);align-items:start;border-radius:var(--pp-raio);isolation:isolate}
+.pp-an-tela{grid-area:1/1;position:relative;box-sizing:border-box;min-width:0;border-radius:var(--pp-raio);color:var(--pp-tinta);background:var(--pp-folha-fundo);box-shadow:var(--pp-n1);outline-offset:-3px}
+.pp-an-tela[hidden],[data-pp-visto][hidden]{display:none!important}
+.pp-an-camada{position:absolute;inset:0 auto auto 0;pointer-events:none;perspective:1500px;z-index:3;margin:0!important}
+.pp-an-pedaco{position:absolute;overflow:hidden;will-change:transform}
+.pp-an-verso{position:absolute;inset:0;background:var(--pp-grao),linear-gradient(var(--pp-fibra),var(--pp-cama2))}
+.pp-an-veu{position:absolute;inset:0;background:rgb(30 22 12);opacity:0;pointer-events:none;border-radius:inherit}
+.pp-an-sombra-esq{background:linear-gradient(90deg,rgb(var(--pp-s)/.7),transparent 70%)}
+.pp-an-metade{position:absolute;left:0;top:0;filter:drop-shadow(2px 5px 6px rgb(var(--pp-s)/calc(.28*var(--pp-fs))))}
+.pp-an-fibra{position:absolute;inset:0;background:var(--pp-fibra)}
+.pp-an-rolo{position:absolute;left:0;top:0;height:30px;transform-origin:50% 50%;border-radius:4px;background:var(--pp-grao),linear-gradient(rgb(var(--pp-s)/.16),transparent 22%,rgb(255 255 255/.5) 40%,transparent 58%,rgb(var(--pp-s)/.34)),linear-gradient(var(--pp-peca),var(--pp-peca));box-shadow:0 7px 9px -2px rgb(var(--pp-s)/calc(.34*var(--pp-fs)))}
+.pp-an-bolso{position:absolute;left:0;bottom:0;height:74px;border-radius:0 0 var(--pp-raio) var(--pp-raio);background:var(--pp-grao),linear-gradient(var(--pp-cama2),var(--pp-cama2));box-shadow:0 -3px 8px rgb(var(--pp-s)/calc(.26*var(--pp-fs)))}
+.pp-an-bolso::before{content:"";position:absolute;inset:7px 0 auto;border-top:2px dashed var(--pp-borda);opacity:.6}
+.pp-an-furo{position:absolute;inset:0;background:var(--pp-fibra)} .pp-an-furo-sombra{background:rgb(var(--pp-s)/calc(.26*var(--pp-fs)))}
+.pp-an-vincos{background:linear-gradient(118deg,transparent 30%,rgb(var(--pp-s)/.3) 30.500%,transparent 46%),linear-gradient(28deg,transparent 40%,rgb(var(--pp-s)/.26) 40.500%,transparent 58%),linear-gradient(74deg,rgb(255 255 255/.5) 12%,transparent 34%,rgb(var(--pp-s)/.24) 34.500%,transparent 52%),linear-gradient(160deg,transparent 52%,rgb(255 255 255/.55) 52.500%,transparent 70%)}
+
+/* ---------- Entradas e saídas ---------- */
+.pp-an-pronto [data-pp-entra]:not([data-pp-visto],[hidden]){opacity:0}
+@media print{.pp-an-pronto [data-pp-entra]{opacity:1!important}}
+.pp-an-fenda{position:absolute;left:-6px;right:-6px;top:-5px;height:8px;border-radius:4px;background:color-mix(in srgb,var(--pp-tinta) 70%,var(--pp-cama2));box-shadow:0 1px 0 var(--pp-luz)}
+.pp-an-colado{position:relative;transform:rotate(var(--giro,-1.2deg))}
+.pp-an-colado::before,.pp-an-colado::after{content:"";position:absolute;z-index:2;top:-11px;width:64px;height:22px;background:linear-gradient(90deg,transparent 3px,rgb(255 255 255/.28) 3px 6px,transparent 6px),color-mix(in srgb,#e9b93c 78%,transparent);box-shadow:0 1px 2px rgb(var(--pp-s)/calc(.24*var(--pp-fs)));pointer-events:none}
+.pp-an-colado::before{left:-20px;rotate:-32deg} .pp-an-colado::after{right:-20px;rotate:30deg;background-color:color-mix(in srgb,#6f9be0 74%,transparent)}
+.pp-an-lista{position:relative}
+
+/* ---------- Mudanças de estado ---------- */
+.pp-an-rotulo{display:inline-grid;perspective:300px;white-space:nowrap;vertical-align:bottom} .pp-an-rotulo>span{grid-area:1/1;justify-self:center;backface-visibility:hidden}
+.pp-an-cresce{opacity:1!important;transform:none!important;transition:none!important}
+.pp-an-cresce::backdrop{transition:background-color var(--pp-dobra)!important} .pp-an-cresce.pp-an-fecha::backdrop{background:transparent!important}
+.pp-an-aviao{position:absolute;inset:0;opacity:0;background:linear-gradient(transparent 49%,rgb(var(--pp-s)/.45) 49% 51%,transparent 51%),linear-gradient(var(--pp-fibra) 50%,color-mix(in srgb,var(--pp-cama2) 80%,var(--pp-borda)) 50%)}
+
+/* ---------- Microinterações ---------- */
+.pp-an-tinta{position:relative} .pp-an-gota{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none}
+.pp-an-gota i{position:absolute;border-radius:47% 53% 51% 49%/52% 48% 54% 46%;background:currentColor;opacity:.2}
+.pp-an-inclina{perspective:900px} .pp-an-inclina>*{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform var(--pp-folha) var(--pp-papel-fino);will-change:transform}
+.pp-an-risco{color:var(--pp-cor);font-weight:700;text-decoration:none;background:no-repeat 0 100%/0% 7px var(--pp-an-onda);padding-bottom:6px;transition:background-size var(--pp-dobra) var(--pp-papel-fino)}
+.pp-an-risco{--pp-an-onda:linear-gradient(transparent 3px,currentColor 3px 5px,transparent 5px)} .pp-an-risco:hover,.pp-an-risco:focus-visible,.pp-an-risco[aria-current=page]{background-size:100% 7px}
+.pp-an-macinho{position:relative;display:block;width:190px;height:130px;border:0;padding:0;background:none;color:inherit;font:inherit;cursor:pointer;text-align:left}
+.pp-an-macinho>*{position:absolute;inset:0;padding:16px;border-radius:8px;background:var(--pp-folha-fundo);box-shadow:var(--pp-n1);transform-origin:12% 100%;transform:rotate(calc(var(--i)*.8deg)) translateY(calc(var(--i)*-2px));z-index:calc(9 - var(--i));transition:transform var(--pp-dobra) var(--pp-papel-fino);transition-delay:calc(var(--i)*25ms*var(--pp-ritmo))}
+.pp-an-macinho:is(:hover,:focus-visible,[aria-expanded=true])>*{transform:rotate(calc(var(--i)*7deg)) translate(calc(var(--i)*10px),calc(var(--i)*-8px))}
+
+/* ---------- Ligadas à rolagem ----------
+   Os mesmos quadros servem aos dois caminhos: o CSS liga à rolagem ou, sem suporte, o JavaScript escreve --pp-p. */
+@property --pp-p{syntax:"<number>";inherits:false;initial-value:0}
+.pp-an-leitura{position:sticky;top:0;z-index:5;height:0;transform-origin:0 0} .pp-an-leitura::before{content:"";display:block;height:9px;transform-origin:0 0;background:var(--pp-grao),linear-gradient(var(--pp-cor),var(--pp-cor));box-shadow:var(--pp-n1);transform:scaleX(0)}
+@keyframes pp-an-le{to{transform:none}}
+@keyframes pp-an-abre{from{transform:perspective(1000px) rotateX(-78deg);filter:brightness(.8)}to{transform:perspective(1000px) rotateX(0deg);filter:none}}
+@keyframes pp-an-flutua{from{transform:translateY(calc(var(--d,1)*22px))}to{transform:translateY(calc(var(--d,1)*-22px))}}
+@keyframes pp-an-tracar{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes pp-an-recua{to{transform:scale(.94);filter:brightness(.92)}}
+@keyframes pp-an-encolhe{to{transform:translateY(-34px)}} @keyframes pp-an-titulo{to{transform:scale(.62)}} @keyframes pp-an-some{to{opacity:0}}
+.pp-an-abre-r{transform-origin:50% 0} .pp-an-linha{display:block;width:100%;fill:none;stroke:var(--pp-cor);stroke-width:3;stroke-linecap:round}
+.pp-an-linha path{stroke-dasharray:1;stroke-dashoffset:0}
+.pp-an-pilha-r>*{position:sticky;top:calc(14px + var(--i,0)*12px);transform-origin:50% 0;color:var(--pp-tinta);background:var(--pp-folha-fundo);border-radius:var(--pp-raio);box-shadow:var(--pp-n2);padding:22px;min-height:var(--alto,150px);margin-bottom:var(--vao,56px);box-sizing:border-box}
+.pp-an-topo{position:sticky;top:0;z-index:4;height:96px;margin-bottom:0;pointer-events:none} .pp-an-topo>div{position:relative;height:96px;padding:20px 22px;box-sizing:border-box;color:var(--pp-sobre);background:var(--pp-grao),linear-gradient(var(--pp-cor),var(--pp-cor));box-shadow:var(--pp-n2)}
+.pp-an-topo h3{margin:0;font:800 30px/1.1 var(--pp-fonte-titulo);transform-origin:0 100%;position:absolute;left:22px;bottom:14px} .pp-an-topo p{margin:0;opacity:1}
+@supports (animation-timeline:view()){
+  .pp-an-leitura::before{animation:pp-an-le 1ms linear both;animation-timeline:scroll(nearest block)}
+  .pp-an-abre-r{animation:pp-an-abre 1ms linear both;animation-timeline:view(block);animation-range:entry 0% cover 50%}
+  .pp-an-camada-r{animation:pp-an-flutua 1ms linear both;animation-timeline:view(block)}
+  .pp-an-linha{view-timeline:--pp-an-l block} .pp-an-linha path{animation:pp-an-tracar 1ms linear both;animation-timeline:--pp-an-l;animation-range:cover 25% cover 75%}
+  .pp-an-topo>div,.pp-an-topo h3,.pp-an-topo p{animation:pp-an-encolhe 1ms linear both;animation-timeline:scroll(nearest block);animation-range:0px 90px} .pp-an-topo h3{animation-name:pp-an-titulo} .pp-an-topo p{animation-name:pp-an-some;animation-range:0px 50px}
+}
+.pp-an-rola-js .pp-an-abre-r{animation:pp-an-abre 1s linear calc(var(--pp-p)*-1s) paused both}
+.pp-an-rola-js .pp-an-camada-r{animation:pp-an-flutua 1s linear calc(var(--pp-p)*-1s) paused both}
+.pp-an-rola-js .pp-an-leitura::before{transform:scaleX(var(--pp-e,0))}
+.pp-an-rola-js .pp-an-linha path{stroke-dashoffset:calc((1 - min(1,max(0,(var(--pp-e,0) - .25)*2)))*1px)}
+.pp-an-rola-js .pp-an-topo>div{transform:translateY(calc(var(--pp-e,0)*-34px))} .pp-an-rola-js .pp-an-topo h3{transform:scale(calc(1 - var(--pp-e,0)*.38))} .pp-an-rola-js .pp-an-topo p{opacity:calc(1 - var(--pp-e,0)*1.8)}
+
+/* ---------- Movimento reduzido ---------- */
+@media(prefers-reduced-motion:reduce){:root:not([data-pp-calmo=nao]) .pp-an-inclina>*{transform:none}}
+[data-pp-calmo=sim] .pp-an-inclina>*{transform:none}
+@media(forced-colors:active){.pp-an-tela,.pp-an-pilha-r>*{border:1px solid}}
