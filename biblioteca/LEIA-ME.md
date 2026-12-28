@@ -118,3 +118,7 @@ O movimento reduzido do sistema é respeitado. Para forçar, use `data-pp-calmo=
 - As variações da pesquisa que mudam só cor, tamanho ou texto não têm classe própria: use as variáveis.
 - Envio de arquivo, gravação de voz e pagamento são só interface. A parte que envia, grava ou cobra é sua.
 - O mapa do Brasil usa um bloco por estado, em posição aproximada.
+
+## Licença
+
+[MIT](LICENSE). Pode usar, mudar e distribuir, inclusive em projetos comerciais, mantendo o aviso de direitos autorais.
