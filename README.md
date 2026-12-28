@@ -8,7 +8,17 @@ Tema de interface com textura de papel, em CSS e JavaScript puros, sem dependên
 | `biblioteca-fonte/` | A fonte do CSS principal, os scripts que geram arquivos e parte dos testes |
 | `testes-navegadores/` | Testes no Firefox e no WebKit, além do Chromium |
 
-Para ver o catálogo, abra `biblioteca/index.html` no navegador. Os layouts estão em `biblioteca/layouts.html`.
+No computador, abra `biblioteca/index.html` no navegador. Os layouts estão em `biblioteca/layouts.html`.
+
+## Publicar no GitHub Pages
+
+O fluxo em `.github/workflows/pages.yml` publica a pasta `biblioteca/`. O resto do repositório não vai para o site. Para ligar:
+
+1. No plano gratuito do GitHub, o Pages só funciona em repositório público. Torne-o público em **Settings > General > Danger Zone > Change visibility**. Isso mostra a todos o código inteiro, com o histórico.
+2. Em **Settings > Pages > Build and deployment > Source**, escolha **GitHub Actions**.
+3. Em **Actions > Publicar no GitHub Pages**, clique em **Run workflow**.
+
+O catálogo fica em `https://ttreter.github.io/paper-ui/` e os layouts em `https://ttreter.github.io/paper-ui/layouts.html`. Depois disso, cada mudança em `biblioteca/` na branch `main` publica sozinha. Enquanto o Pages está desligado, o fluxo é pulado.
 
 ## Usar em uma página
 
