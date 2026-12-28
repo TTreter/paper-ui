@@ -114,7 +114,7 @@ O movimento reduzido do sistema é respeitado. Para forçar, use `data-pp-calmo=
 
 ## Limites
 
-- Testado só no Chromium. Faltam Firefox, Safari e celular real.
+- Aparência revisada só no Chromium. No Firefox e no WebKit, motor do Safari, houve só testes automáticos. Falta celular real.
 - As variações da pesquisa que mudam só cor, tamanho ou texto não têm classe própria: use as variáveis.
 - Envio de arquivo, gravação de voz e pagamento são só interface. A parte que envia, grava ou cobra é sua.
 - O mapa do Brasil usa um bloco por estado, em posição aproximada.
