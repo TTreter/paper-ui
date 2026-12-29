@@ -54,6 +54,42 @@ const ACERVO = [['Gasto por setor', 'dinheiro', 'barras', { rotulos: ['Pessoal',
 const csv = d => 'item;valor\n' + d.rotulos.map((r, i) => r + ';' + d.series[0].valores[i]).join('\n');
 const MONTA = [['Pedidos', '<strong class="pp-l-forte">420</strong><p class="pp-suave">19 a mais que em maio</p>'], ['Tendência', faisca('Pedidos por mês', [317, 338, 348, 366, 401, 420])], ['Agenda', '<p><strong>Terça, 19h</strong><br>Sessão ordinária</p>'], ['Para assinar', '<strong class="pp-l-forte">3</strong><p class="pp-suave">um vence hoje</p>']];
 const bolha = (de, t) => `<p data-de="${de}">${t}</p>`;
+const comanda = (t, min, est, itens) => `  <li class="pp-p-comanda" data-minutos="${min}" data-praca="${est}"><div><header><strong>${t}</strong><time></time></header>
+    <ul>${itens.map(([n, x, o]) => `<li><button aria-pressed="false"><b>${n}</b><span>${x}</span></button>${o ? `<em>${o}</em>` : ''}</li>`).join('')}</ul><button data-pronta>Pronta</button></div></li>`;
+const segm = (nome, rot, l, sel = l[0][0]) => `<div class="pp-segmentado" role="radiogroup" aria-label="${rot}">${l.map(([v, t]) => `<label><input type="radio" name="${nome}" value="${v}"${v === sel ? ' checked' : ''}>${t}</label>`).join('')}</div>`;
+const SAIDAS = [['06:40', 'Olinda', 'A', 'No horário'], ['06:55', 'Santos', 'C', 'Carregando'], ['07:10', 'Ouro Preto', 'B', 'Atrasado'], ['07:25', 'Belém', 'A', 'No horário'], ['07:50', 'Paraty', 'C', 'No horário'], ['08:05', 'Ilhéus', 'B', 'No horário']];
+// andar, salas: [nome, largura, ocupação, temperatura, chamados]
+const ANDARES = [['4º', [['401', 1, 'Ocupado', 23, 0], ['402', 1, 'Livre', 26, 0], ['403', 1, 'Limpeza', 24, 1], ['Suíte', 1.6, 'Ocupado', 22, 0]]], ['3º', [['301', 1, 'Livre', 25, 0], ['302', 1, 'Ocupado', 23, 2], ['303', 1, 'Ocupado', 24, 0], ['304', 1, 'Ocupado', 28, 1]]], ['2º', [['201', 1, 'Ocupado', 23, 0], ['202', 1, 'Limpeza', 24, 0], ['203', 1, 'Livre', 25, 0], ['204', 1, 'Ocupado', 22, 0]]], ['Térreo', [['Recepção', 1.5, 'Aberto', 23, 0], ['Café', 1.3, 'Aberto', 25, 1], ['Lavanderia', 1.3, 'Aberto', 29, 0]]]];
+const HORAS = [3, 2, 1, 1, 2, 5, 11, 24, 38, 46, 51, 44, 32, 35, 43, 47, 41, 36, 29, 22, 17, 12, 8, 5];
+const fatia = (h, v) => { const a = (h * 15 - 90 + 1.6) * Math.PI / 180, b = (h * 15 - 90 + 13.4) * Math.PI / 180, r0 = 92, r = r0 + v / 51 * 78, p = (r, a) => (200 + r * Math.cos(a)).toFixed(1) + ' ' + (200 + r * Math.sin(a)).toFixed(1); return `<path data-h="${h}" d="M${p(r0, a)}L${p(r, a)}A${r.toFixed(1)} ${r.toFixed(1)} 0 0 1 ${p(r, b)}L${p(r0, b)}A${r0} ${r0} 0 0 0 ${p(r0, a)}Z"/>`; };
+const no = (id, liga, col, nome, dentro = '', forte = '') => `  <article class="pp-l-causa${forte}" id="l-ca-${id}"${liga ? ` data-liga="#l-ca-${liga}"` : ''} style="--col:${col}"><h3>${nome}</h3><p><strong data-v="${id}"></strong><span data-dif="${id}"></span></p>${dentro}</article>`;
+const causa = (id, min, max, passo, v) => `<span class="pp-slider"><input type="range" name="${id}" min="${min}" max="${max}" step="${passo}" value="${v}" aria-label="Mudar"><i></i></span>`;
+const CANAIS = [['Busca', 3200, 5200], ['Vídeo', 2400, 9000], ['E-mail', 800, 900], ['Rádio', 2600, 14000], ['Feiras', 1800, 6000], ['Cartazes', 1200, 11000]];
+const PASSOS = [['a', 'b', 6, 34, 'Quando', 'Pedido chega', '#2f7a4f'], ['b', 'c,#l-au-d', 30, 34, 'Se', 'Valor passa de R$ 500?', '#a87a00'], ['c', 'e', 55, 8, 'Então', 'Pedir aprovação da Ana', '#a82437'], ['d', 'e', 55, 60, 'Senão', 'Aprovar na hora', '#2a4fa3'], ['e', '', 79, 34, 'Depois', 'Enviar o recibo', '#7a4a9a']];
+const BANCO = [['12/03', 'Pix recebido, Lia Prado', 180], ['12/03', 'Boleto papelaria', -96.4], ['13/03', 'Depósito em dinheiro', 250], ['14/03', 'Tarifa mensal', -39.9]];
+const LIVRO = [['12/03', 'Venda 311, cadernos', 180], ['12/03', 'Compra de papel', -96.4], ['13/03', 'Venda 312, no balcão', 160], ['13/03', 'Venda 313, no balcão', 90], ['14/03', 'Taxa do banco', -36.9]];
+const reais = v => v.toLocaleString('pt-BR', { minimumFractionDigits: 2 });
+const conta = (l, lado) => l.map(([d, t, v], i) => `<li><button type="button" aria-pressed="false" data-lado="${lado}" data-valor="${v}" id="l-co-${lado}${i}"><time>${d}</time><span>${t}</span><b>${reais(v)}</b></button></li>`).join('');
+const CARGOS = [['Dona', 1, '#7a4a9a'], ['Gerente', 2, '#2a4fa3'], ['Vendas', 5, '#2f7a4f'], ['Convidado', 3, '#a8492b']];
+const REGRAS = [['Pedidos', [['Ver pedidos', '2212'], ['Editar pedidos', '2210'], ['Devolver dinheiro', '2100']]], ['Clientes', [['Ver clientes', '2210'], ['Exportar contatos', '2100']]], ['Equipe', [['Convidar pessoas', '2200'], ['Mudar cargos', '2000']]], ['Dinheiro', [['Ver relatórios', '2201'], ['Trocar conta bancária', '2000']]]];
+const LOJA = ['Loja', [['Papelaria', [['Cadernos', [['Caderno de linho', 48, 120, '#4673c4'], ['Caderno vergê', 36, 85, '#d98a5a'], ['Bloco sem pauta', 22, 240, '#6b9560']]], ['Lápis', [['Lápis 2B', 4, 900, '#a87a00'], ['Lápis de cor', 39, 64, '#a82437']]], ['Envelopes', [['Envelope kraft', 2, 1500, '#b98a4e'], ['Envelope aéreo', 3, 410, '#2a4fa3']]]]], ['Oficinas', [['Encadernação', [['Costura japonesa', 180, 12, '#7a4a9a'], ['Caixa forrada', 210, 8, '#1b8f7a']]], ['Marmorização', [['Primeiras tintas', 150, 10, '#c4552d']]]]], ['Presentes', [['Cartões', [['Cartão pop-up', 18, 77, '#f0a5b4'], ['Cartão de festa', 12, 130, '#e0a526']]]]]]];
+const PESSOAS = [['Ana Prado', 'Plano anual', 'Em dia', '14 pedidos'], ['Bento Reis', 'Plano mensal', 'Em dia', '3 pedidos'], ['Clara Nunes', 'Plano anual', 'Atrasada', '22 pedidos'], ['Davi Moura', 'Sem plano', 'Em dia', '1 pedido'], ['Elisa Faria', 'Plano mensal', 'Em dia', '9 pedidos'], ['Fábio Lins', 'Plano anual', 'Em dia', '31 pedidos'], ['Gilda Sá', 'Plano mensal', 'Atrasada', '5 pedidos'], ['Hugo Teles', 'Sem plano', 'Em dia', '2 pedidos'], ['Iara Melo', 'Plano anual', 'Em dia', '18 pedidos'], ['João Pires', 'Plano mensal', 'Em dia', '7 pedidos']];
+// hora, quem, o que fez, antes, depois, grave
+const FITA = [['Hoje', [['11:42', 'Rui', 'mudou o preço do Caderno de linho', 'R$ 52,00', 'R$ 48,00', 0], ['10:15', 'Clara', 'deu acesso de gerente a Davi', 'Vendas', 'Gerente', 1], ['09:03', 'Sistema', 'fez a cópia de segurança', '', '', 0]]], ['Ontem', [['18:20', 'Rui', 'apagou três clientes', '412 clientes', '409 clientes', 1], ['16:47', 'Clara', 'trocou o texto da página inicial', 'Bem-vindo', 'Papel que dura', 0], ['14:02', 'Davi', 'entrou de um aparelho novo', '', 'Celular, Recife', 1], ['09:30', 'Davi', 'publicou a oficina Caixa forrada', 'Rascunho', 'No ar', 0]]]];
+const brasao = '<svg class="pp-l-brasao" viewBox="0 0 80 92" aria-hidden="true"><path d="M6 6h68v44c0 20-14 31-34 38C20 81 6 70 6 50z"/><path class="fio" d="M11 11h58v39c0 17-12 26-29 33C23 76 11 67 11 50z"/><path class="sol" d="M40 74V42M40 56l-12-9M40 52l12-9"/><circle class="sol" cx="40" cy="31" r="9"/><circle class="sol" cx="27" cy="40" r="6.5"/><circle class="sol" cx="53" cy="36" r="6.5"/></svg>';
+const EDICOES = [['46', '1ª semana de novembro', 'A fila do balcão caiu pela metade', 'O agendamento pelo site começou na segunda-feira e já responde por quatro em cada dez atendimentos. A espera média foi de 22 para 11 minutos.', [['Atendimentos', '312', '298'], ['Espera, em minutos', '11', '22'], ['Processos concluídos', '64', '58'], ['Fora do prazo', '9', '12']], ['Aprovada a compra de 40 cadeiras', 'Criado o plantão de sexta-feira'], ['Contrato de limpeza vence em 12 dias']], ['47', '2ª semana de novembro', 'Treze processos aguardam o jurídico', 'O setor perdeu dois servidores no mês. Sem reforço, a pilha dobra até o fim do ano, e três casos passam do prazo já na próxima semana.', [['Atendimentos', '305', '312'], ['Espera, em minutos', '12', '11'], ['Processos concluídos', '51', '64'], ['Fora do prazo', '13', '9']], ['Autorizado o concurso para duas vagas'], ['Indicar quem responde pelo jurídico', 'Contrato de limpeza vence em 5 dias']], ['48', '3ª semana de novembro', 'O reforço chegou, e o atraso começou a ceder', 'Duas pessoas cedidas pelo arquivo assumiram os casos mais antigos. Dos treze processos parados, seis já saíram, e nenhum novo venceu.', [['Atendimentos', '321', '305'], ['Espera, em minutos', '10', '12'], ['Processos concluídos', '72', '51'], ['Fora do prazo', '7', '13']], ['Contrato de limpeza renovado por 12 meses', 'Mantido o plantão de sexta-feira'], ['Aprovar o calendário de 2027']]];
+// objetivo, metas: [nome, medida, meta do ano, realizado por trimestre, responsável, justificativa]
+const PLANO_M = [['I', 'Atender melhor', [['Responder em até 10 dias', '% dos pedidos', 90, [71, 80, 86, 91], 'Ouvidoria', 'O ganho veio da triagem no mesmo dia.'], ['Levar serviços para o site', 'serviços', 24, [4, 9, 13, 16], 'Tecnologia', 'Seis serviços dependem da assinatura digital, contratada só em agosto.']]], ['II', 'Cuidar do dinheiro', [['Reduzir o gasto com energia', '% a menos', 15, [3, 8, 12, 16], 'Administração', 'A troca das lâmpadas terminou em maio.'], ['Comprar por pregão', '% das compras', 80, [62, 64, 66, 69], 'Compras', 'Compras pequenas ainda são feitas uma a uma. O calendário anual deve juntar os pedidos.']]], ['III', 'Formar as pessoas', [['Horas de curso por servidor', 'horas', 40, [8, 21, 33, 42], 'Pessoal', 'Os cursos a distância dobraram a procura.']]]];
+const CASOS = [['214', 'Poste apagado na rua do Rio', 27], ['209', 'Falta de vaga em curso', 33], ['221', 'Demora no balcão', 18], ['225', 'Calçada quebrada', 12], ['226', 'Elogio à equipe da portaria', 11], ['219', 'Cópia de contrato', 24], ['230', 'Site fora do ar no domingo', 5], ['232', 'Barulho de obra à noite', 3], ['216', 'Rampa sem corrimão', 26]];
+const SETORES = [['Protocolo', [['Licença de obra', 1], ['Cópia de planta', 1], ['Mudança de endereço', 0]]], ['Cadastro', [['Matrícula 88', 3], ['Isenção de taxa', 4], ['Matrícula 91', 2], ['Revisão de área', 6], ['Segunda via', 1]]], ['Jurídico', [['Recurso 12', 31], ['Contrato 7', 24], ['Parecer da ponte', 22], ['Recurso 15', 19], ['Convênio 3', 16], ['Contrato 9', 12], ['Consulta 40', 9], ['Recurso 18', 7], ['Consulta 44', 3]]], ['Financeiro', [['Restituição 5', 8], ['Empenho 210', 4], ['Diária de curso', 2], ['Empenho 214', 1]]], ['Direção', [['Portaria 31', 2], ['Ofício 88', 1]]]];
+const LIVRO_P = [['1.207', '27/11', 'Lia Prado', 'Requerimento', 'Segunda via de certidão'], ['1.206', '27/11', 'Escola Aurora', 'Ofício', 'Visita guiada em março'], ['1.205', '26/11', 'Otto Braga', 'Recurso', 'Multa por atraso'], ['1.204', '26/11', 'Papelaria Central', 'Proposta', 'Fornecimento de papel'], ['1.203', '25/11', 'Iara Melo', 'Requerimento', 'Licença para evento']];
+const PAUTA_R = [['Aprovar a ata da reunião de outubro', 'A ata foi enviada a todos em 3 de novembro. Ninguém pediu correção.'], ['Calendário de reuniões de 2027', 'Proposta: segunda terça-feira de cada mês, às 14h, com recesso em janeiro.'], ['Compra do arquivo deslizante', 'Custo de R$ 84 mil. Libera uma sala de 30 metros quadrados para atendimento.']];
+const CONSELHO = ['Ana Lima', 'Rui Costa', 'Marta Sá', 'João Pires', 'Clara Nunes'];
+// número da casa, por impacto (5 a 1) e probabilidade (1 a 5)
+const NIVEL = [[15, 19, 22, 24, 25], [10, 14, 18, 21, 23], [6, 9, 13, 17, 20], [3, 5, 8, 12, 16], [1, 2, 4, 7, 11]];
+const PROB = ['Raro', 'Pouco provável', 'Provável', 'Muito provável', 'Quase certo'], IMP = ['Muito alto', 'Alto', 'Médio', 'Baixo', 'Muito baixo'];
+// risco, [linha, coluna] hoje, [linha, coluna] depois, medida, responsável
+const RISCOS = [['Perder dados por falha no servidor', [0, 2], [2, 1], 'Cópia diária fora do prédio', 'Tecnologia'], ['Contrato vencer sem substituto', [1, 3], [1, 0], 'Aviso 120 dias antes do fim', 'Compras'], ['Golpe por e-mail', [1, 4], [2, 2], 'Treino a cada seis meses', 'Tecnologia'], ['Falta de pessoal no balcão', [2, 3], [3, 2], 'Escala de reserva entre setores', 'Pessoal'], ['Infiltração no arquivo', [2, 1], [3, 0], 'Reparo do telhado em janeiro', 'Administração'], ['Atraso na publicação de atos', [3, 2], [4, 1], 'Conferência às sextas-feiras', 'Secretaria']];
 modulo('layouts', 'layouts', [
 { id: 'l-app', k: 'L01', g: 'Base', n: 'Barra lateral e corpo', b: 'layout sidebar shell sistema moldura', d: 'Moldura de sistema. A lateral vira trilho de ícones na largura média e barra inferior no celular.', a: ['estrutura'], js: 1, l: 1, h: `
 <div class="pp-l"><div class="pp-l-app">
@@ -1125,6 +1161,443 @@ ${MONTA.map((m, i) => `  <section class="pp-cartao" data-i="${i}"><div class="pp
   raiz.querySelector('.pp-sugestoes').addEventListener('click', e => { const a = e.target.closest('[data-a]'); if (!a) return; antes = t.value; if (!antes.trim()) { diz.textContent = 'Escreva algo no rascunho primeiro.'; return; } t.value = FAZ[a.dataset.a](antes); diz.textContent = 'Mudei o rascunho: ' + a.textContent.toLowerCase() + '.'; volta.hidden = false; });
   volta.addEventListener('click', () => { t.value = antes; diz.textContent = 'Rascunho como estava.'; volta.hidden = true; t.focus(); });
   raiz.querySelector('[data-envia]').addEventListener('click', () => PaperUI.aviso('Resposta enviada.', { tipo: 'ok' }));
+}</script>` },
+{ id: 'l-varal', k: 'L110', g: 'Painéis ao vivo', n: 'Varal de comandas', b: 'layout cozinha kds pedidos restaurante oficina produção fila kitchen display', d: 'Pedidos pendurados na ordem de chegada. O papel muda de cor com a espera, e o total por item fica ao lado.', a: ['dados', 'pecas'], js: 1, l: 1, h: `
+<div class="pp-l" id="l-va"><div class="pp-l-cozinha">
+<div class="pp-l-linha"><div><h2>Cozinha</h2><p class="pp-suave" role="status" data-resumo></p></div>${segm('l-va-p', 'Praça', [['', 'Tudo'], ['quente', 'Chapa'], ['bebida', 'Bebidas']])}</div>
+<ol class="pp-p-varal" style="--vao:24px">
+${comanda('Mesa 4', 13, 'quente', [[2, 'Pão na chapa'], [1, 'Ovos mexidos', 'sem sal']])}
+${comanda('Balcão', 9, 'bebida', [[3, 'Café coado']])}
+${comanda('Mesa 11', 8, 'quente', [[1, 'Tapioca', 'alergia a leite'], [1, 'Pão na chapa']])}
+${comanda('Entrega 52', 5, 'quente', [[4, 'Pão de queijo'], [2, 'Tapioca']])}
+${comanda('Mesa 2', 3, 'bebida', [[1, 'Café coado'], [2, 'Suco de caju']])}
+${comanda('Mesa 7', 1, 'quente', [[1, 'Ovos mexidos']])}
+</ol>
+<aside class="pp-l-totais"><h3>Falta preparar</h3><ul></ul><button type="button" class="pp-botao" data-novo>Chegou um pedido</button><button type="button" class="pp-botao pp-texto" data-desfaz hidden>Devolver</button></aside>
+</div></div>
+<script>{
+  const raiz = document.querySelector('#l-va'), varal = raiz.querySelector('.pp-p-varal'), totais = raiz.querySelector('.pp-l-totais ul'), volta = raiz.querySelector('[data-desfaz]'); let ultima, mesa = 14;
+  const conta = () => {
+    const praca = raiz.querySelector('[name=l-va-p]:checked').value, soma = {}, vis = [...varal.children].filter(c => !(c.hidden = praca && c.dataset.praca !== praca)), tarde = vis.filter(c => c.dataset.espera === 'atraso').length;
+    vis.forEach(c => c.querySelectorAll('li>button[aria-pressed=false]').forEach(b => { const n = b.querySelector('span').textContent; soma[n] = (soma[n] || 0) + +b.querySelector('b').textContent; }));
+    totais.innerHTML = Object.entries(soma).sort((a, b) => b[1] - a[1]).map(x => '<li><b>' + x[1] + '</b>' + x[0] + '</li>').join('') || '<li>Nada na fila</li>';
+    raiz.querySelector('[data-resumo]').textContent = vis.length + (vis.length === 1 ? ' pedido' : ' pedidos') + (tarde ? ', ' + tarde + (tarde === 1 ? ' atrasado' : ' atrasados') : ', nenhum atrasado');
+  };
+  raiz.addEventListener('change', conta); varal.addEventListener('pp-risca', conta);
+  varal.addEventListener('pp-pronta', e => { ultima = e.detail; volta.textContent = 'Devolver ' + ultima.comanda.querySelector('strong').textContent; volta.hidden = false; conta(); });
+  volta.addEventListener('click', () => { ultima.desfaz(); volta.hidden = true; conta(); });
+  raiz.querySelector('[data-novo]').addEventListener('click', () => { const c = varal.querySelector('li')?.cloneNode(true) || ultima.comanda.cloneNode(true); c.dataset.minutos = 0; c.dataset.praca = 'quente'; c.querySelector('strong').textContent = 'Mesa ' + mesa++; c.querySelector('ul').innerHTML = '<li><button aria-pressed="false"><b>1</b><span>Tapioca</span></button></li><li><button aria-pressed="false"><b>2</b><span>Pão de queijo</span></button></li>'; varal.append(c); setTimeout(conta, 30); });
+  setTimeout(conta, 60);
+}</script>` },
+{ id: 'l-saidas', k: 'L111', g: 'Painéis ao vivo', n: 'Letreiro de saídas', b: 'layout departure board split flap transporte entregas doca plataforma telão', d: 'Quadro de palhetas em tela cheia, para ler de longe. Só a letra que muda se move.', a: ['pecas'], js: 1, l: 1, h: `
+<div class="pp-l" id="l-sa"><div class="pp-l-saidas" data-pp-papel="noite">
+<header><h2>Saídas</h2><time></time><label class="pp-opcao"><input class="pp-chave" type="checkbox" role="switch" checked> Ao vivo</label></header>
+<ol>
+${SAIDAS.map(([h, d, c, s]) => `  <li data-doca="${c}"><time>${h}</time><span class="pp-p-letreiro" data-casas="10" data-texto="${d}"></span><b>${c}</b><span class="pp-p-letreiro" data-casas="10" data-texto="${s}"></span></li>`).join('\n')}
+</ol>
+<footer>${segm('l-sa-d', 'Doca', [['', 'Todas'], ['A', 'Doca A'], ['B', 'Doca B'], ['C', 'Doca C']])}<button type="button" class="pp-botao" data-parte>Dar partida ao primeiro</button></footer>
+</div></div>
+<script>{
+  const raiz = document.querySelector('#l-sa'), li = [...raiz.querySelectorAll('li')], vivo = raiz.querySelector('[role=switch]'), PROX = { 'No horário': 'Carregando', Atrasado: 'Carregando', Carregando: 'Partiu', Partiu: null }, NOVOS = ['Recife', 'Curitiba', 'Lençóis', 'Goiânia', 'Natal', 'Tiradentes']; let n = 0, min = 485;
+  const poe = l => { const [d, s] = l.querySelectorAll('.pp-p-letreiro'); return { d, s }; }, pinta = l => { l.dataset.estado = poe(l).s.dataset.texto; };
+  const passa = l => { const { d, s } = poe(l), v = PROX[s.dataset.texto]; if (v) s.dataset.texto = v; else { min += 15; l.querySelector('time').textContent = String(Math.floor(min / 60) % 24).padStart(2, '0') + ':' + String(min % 60).padStart(2, '0'); d.dataset.texto = NOVOS[n++ % 6]; s.dataset.texto = 'No horário'; l.parentElement.append(l); } pinta(l); };
+  const primeiro = () => [...raiz.querySelectorAll('li:not([hidden])')][0];
+  li.forEach(pinta); raiz.querySelector('[data-parte]').addEventListener('click', () => { const l = primeiro(), s = poe(l).s; if (s.dataset.texto === 'Partiu') passa(l); else { s.dataset.texto = 'Partiu'; pinta(l); } });
+  raiz.addEventListener('change', e => { if (e.target.name === 'l-sa-d') li.forEach(l => l.hidden = e.target.value && l.dataset.doca !== e.target.value); });
+  const hora = raiz.querySelector('header time'), bate = () => { if (!raiz.isConnected) return; hora.textContent = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }); if (vivo.checked) { const v = [...raiz.querySelectorAll('li:not([hidden])')]; passa(v[Math.floor(Math.random() * Math.min(3, v.length))]); } setTimeout(bate, 5000); };
+  hora.textContent = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }); setTimeout(bate, 3500);
+}</script>` },
+{ id: 'l-predio', k: 'L112', g: 'Painéis ao vivo', n: 'Corte do prédio', b: 'layout building section hotel clínica escola salas quartos ocupação temperatura facility', d: 'O prédio desenhado em corte, com cada sala no seu lugar. Troque a camada e toque em uma sala.', a: ['dados'], js: 1, l: 1, h: `
+<div class="pp-l" id="l-pr"><div class="pp-l-rua" data-pp-papel="azul">
+<header class="pp-l-linha"><div><h2>Hotel Miramar</h2><p role="status" data-resumo></p></div>${segm('l-pr-c', 'Camada', [['ocupacao', 'Ocupação'], ['temperatura', 'Temperatura'], ['chamados', 'Chamados']])}</header>
+<div class="pp-l-predio">
+  <div class="pp-l-telhado" aria-hidden="true"></div>
+${ANDARES.map(([a, s], n) => `  <section aria-label="${a}"><h3>${a}</h3><div>${s.map(q => `<button type="button" style="flex-grow:${q[1]}" data-andar="${n}" data-ocupacao="${q[2]}" data-temperatura="${q[3]}" data-chamados="${q[4]}"><strong>${q[0]}</strong><span></span></button>`).join('')}</div>${n ? '' : '<div class="pp-l-elevador" aria-hidden="true"><i></i></div>'}</section>`).join('\n')}
+</div>
+<aside class="pp-l-porta"><h3 data-nome></h3><dl class="pp-detalhes"><dt>Situação</dt><dd data-d="ocupacao"></dd><dt>Temperatura</dt><dd data-d="temperatura"></dd><dt>Chamados</dt><dd data-d="chamados"></dd></dl><button type="button" class="pp-botao pp-cor" data-age></button></aside>
+</div></div>
+<script>{
+  const raiz = document.querySelector('#l-pr'), salas = [...raiz.querySelectorAll('.pp-l-predio button')]; let atual = salas[5];
+  const texto = { ocupacao: v => v, temperatura: v => v + ' °C', chamados: v => +v ? v + (v === '1' ? ' chamado' : ' chamados') : 'Nenhum' };
+  const tom = { ocupacao: v => ({ Livre: 'livre', Ocupado: 'cheio', Limpeza: 'meio', Aberto: 'cheio' })[v], temperatura: v => v >= 28 ? 'alto' : v >= 25 ? 'meio' : 'livre', chamados: v => +v > 1 ? 'alto' : +v ? 'meio' : 'nada' };
+  const mostra = () => {
+    const c = raiz.querySelector('[name=l-pr-c]:checked').value, n = f => salas.filter(f).length;
+    salas.forEach(s => { s.lastElementChild.textContent = texto[c](s.dataset[c]); s.dataset.tom = tom[c](s.dataset[c]); s.setAttribute('aria-pressed', s === atual); });
+    raiz.querySelector('[data-resumo]').textContent = { ocupacao: n(s => s.dataset.ocupacao === 'Livre') + ' quartos livres, ' + n(s => s.dataset.ocupacao === 'Limpeza') + ' em limpeza', temperatura: n(s => s.dataset.temperatura >= 28) + ' salas quentes demais', chamados: salas.reduce((t, s) => t + +s.dataset.chamados, 0) + ' chamados abertos' }[c];
+    raiz.querySelector('[data-nome]').textContent = atual.firstElementChild.textContent; raiz.querySelectorAll('[data-d]').forEach(d => d.textContent = texto[d.dataset.d](atual.dataset[d.dataset.d]));
+    raiz.querySelector('.pp-l-elevador i').style.transform = 'translateY(' + atual.dataset.andar * 100 + '%)';
+    const b = raiz.querySelector('[data-age]'); b.textContent = +atual.dataset.chamados ? 'Resolver um chamado' : atual.dataset.temperatura >= 28 ? 'Ligar a ventilação' : atual.dataset.ocupacao === 'Limpeza' ? 'Liberar o quarto' : 'Abrir um chamado';
+  };
+  salas.forEach(s => s.addEventListener('click', () => { atual = s; mostra(); })); raiz.addEventListener('change', mostra);
+  raiz.querySelector('[data-age]').addEventListener('click', () => { const d = atual.dataset; if (+d.chamados) d.chamados--; else if (d.temperatura >= 28) d.temperatura = 24; else if (d.ocupacao === 'Limpeza') d.ocupacao = 'Livre'; else d.chamados = 1; mostra(); }); mostra();
+}</script>` },
+{ id: 'l-relogio', k: 'L113', g: 'Painéis ao vivo', n: 'Relógio do dia', b: 'layout radial 24 horas disco movimento pico escala turno circular', d: 'O dia inteiro em um disco. Arraste o ponteiro e o centro mostra aquela hora.', a: ['dados'], js: 1, l: 1, h: `
+<div class="pp-l" id="l-re"><div class="pp-l-relogio">
+<header><h2>Atendimentos de ontem</h2><p>Arraste o ponteiro ou use as setas do teclado.</p></header>
+<div class="pp-l-disco" role="slider" tabindex="0" aria-label="Hora" aria-valuemin="0" aria-valuemax="23" aria-valuenow="10">
+<svg viewBox="0 0 400 400" aria-hidden="true"><circle class="base" cx="200" cy="200" r="196"/><path class="noite" d="M200 200V4A196 196 0 0 1 396 200A196 196 0 0 1 200 4" /><g class="dia">${HORAS.map((v, h) => fatia(h, v)).join('')}</g><g class="nums">${[0, 3, 6, 9, 12, 15, 18, 21].map(h => { const a = (h * 15 - 90 + 7.5) * Math.PI / 180; return `<text x="${(200 + 183 * Math.cos(a)).toFixed(1)}" y="${(205 + 183 * Math.sin(a)).toFixed(1)}">${h}h</text>`; }).join('')}</g><g class="ponteiro"><path d="M200 112V22"/><circle cx="200" cy="22" r="13"/></g></svg>
+<div><span data-hora></span><strong data-valor></strong><span>atendimentos</span></div></div>
+<section class="pp-l-hora"><h3 data-titulo></h3><dl class="pp-detalhes"><dt>Espera média</dt><dd data-espera></dd><dt>Atendentes</dt><dd data-gente></dd><dt>Por atendente</dt><dd data-carga></dd></dl><p data-diz></p></section>
+<section class="pp-l-turnos"><h3>Turnos</h3><div class="pp-fila"><button type="button" class="pp-botao" data-vai="2">Madrugada</button><button type="button" class="pp-botao" data-vai="10">Manhã</button><button type="button" class="pp-botao" data-vai="15">Tarde</button><button type="button" class="pp-botao" data-vai="20">Noite</button></div></section>
+</div></div>
+<script>{
+  const raiz = document.querySelector('#l-re'), disco = raiz.querySelector('.pp-l-disco'), pontas = [...raiz.querySelectorAll('[data-h]')], V = ${JSON.stringify(HORAS)}, G = [2, 2, 2, 2, 2, 2, 3, 4, 6, 6, 6, 6, 4, 4, 6, 6, 6, 5, 4, 3, 3, 2, 2, 2]; let hora = 10, giro = 157.5;
+  const vai = h => {
+    h = (h + 24) % 24; const alvo = h * 15 + 7.5; giro += ((alvo - giro + 540) % 360) - 180; hora = h; const v = V[h], g = G[h], c = v / g, T = (a, b) => { raiz.querySelector(a).textContent = b; };
+    raiz.querySelector('.ponteiro').style.transform = 'rotate(' + giro + 'deg)'; pontas.forEach((p, i) => p.toggleAttribute('data-atual', i === h));
+    const nome = h + 'h às ' + (h + 1) % 24 + 'h'; disco.setAttribute('aria-valuenow', h); disco.setAttribute('aria-valuetext', nome + ', ' + v + ' atendimentos');
+    T('[data-hora]', nome); T('[data-valor]', v); T('[data-titulo]', 'Das ' + nome); T('[data-gente]', g); T('[data-carga]', c.toLocaleString('pt-BR', { maximumFractionDigits: 1 })); T('[data-espera]', Math.round(2 + c * c / 4) + ' min');
+    T('[data-diz]', c > 8 ? 'Falta gente nesta hora: cada atendente cuidou de mais de oito pessoas.' : c < 2 ? 'Sobra gente nesta hora.' : 'A equipe deu conta desta hora.');
+  };
+  const de = e => { const q = disco.getBoundingClientRect(), a = Math.atan2(e.clientY - q.top - q.height / 2, e.clientX - q.left - q.width / 2) * 180 / Math.PI + 90; vai(Math.floor((a + 360) % 360 / 15)); };
+  disco.addEventListener('pointerdown', e => { if (e.button) return; disco.setPointerCapture(e.pointerId); disco.dataset.pega = ''; disco.focus({ preventScroll: true }); de(e); }); disco.addEventListener('pointermove', e => { if ('pega' in disco.dataset) de(e); });
+  ['pointerup', 'pointercancel'].forEach(t => disco.addEventListener(t, () => delete disco.dataset.pega));
+  disco.addEventListener('keydown', e => { const m = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (m) { e.preventDefault(); vai(hora + m); } });
+  raiz.querySelectorAll('[data-vai]').forEach(b => b.addEventListener('click', () => vai(+b.dataset.vai))); vai(10);
+}</script>` },
+{ id: 'l-causas', k: 'L114', g: 'Entender e decidir', n: 'Árvore de resultado', b: 'layout metric tree kpi simulação cenário e se causas lucro driver', d: 'O resultado de um lado e o que o causa do outro, ligados por barbante. Mude uma causa e veja o efeito chegar.', a: ['pecas'], js: 1, l: 1, h: `
+<div class="pp-l" id="l-ca"><div class="pp-l-causas">
+<header class="pp-l-linha"><div><h2>O que move o lucro</h2><p class="pp-suave">Mexa nos controles para testar um cenário.</p></div><button type="button" class="pp-botao" data-volta disabled>Voltar ao real</button></header>
+<div class="pp-p-ligados pp-l-arvore">
+${no('lucro', '', 1, 'Lucro do mês', '', ' pp-l-raiz')}
+${no('receita', 'lucro', 2, 'Receita')}
+${no('pedidos', 'receita', 3, 'Pedidos')}
+${no('visitas', 'pedidos', 4, 'Visitas', causa('visitas', 5000, 20000, 500, 12000))}
+${no('conversao', 'pedidos', 4, 'Viram pedido', causa('conversao', 1, 6, .1, 3))}
+${no('ticket', 'receita', 3, 'Valor médio', causa('ticket', 40, 140, 5, 85))}
+${no('custo', 'lucro', 2, 'Custos')}
+${no('material', 'custo', 3, 'Material por pedido', causa('material', 10, 60, 1, 32))}
+${no('fixo', 'custo', 3, 'Custo fixo', causa('fixo', 5000, 20000, 500, 11000))}
+</div></div></div>
+<script>{
+  const raiz = document.querySelector('#l-ca'), campos = [...raiz.querySelectorAll('input')], inicio = Object.fromEntries(campos.map(c => [c.name, +c.value])), R = v => 'R$ ' + Math.round(v).toLocaleString('pt-BR'), PAI = { visitas: 'pedidos', conversao: 'pedidos', pedidos: 'receita', ticket: 'receita', material: 'custo', fixo: 'custo', receita: 'lucro', custo: 'lucro' };
+  const forma = { visitas: v => v.toLocaleString('pt-BR'), conversao: v => v.toLocaleString('pt-BR') + '%', pedidos: v => Math.round(v).toLocaleString('pt-BR'), ticket: R, material: R, fixo: R, receita: R, custo: R, lucro: R };
+  const calcula = x => { const p = x.visitas * x.conversao / 100, r = p * x.ticket, c = p * x.material + x.fixo; return { ...x, pedidos: p, receita: r, custo: c, lucro: r - c }; }, real = calcula(inicio);
+  const mostra = () => {
+    const a = calcula(Object.fromEntries(campos.map(c => [c.name, +c.value])));
+    for (const k in a) { raiz.querySelector('[data-v=' + k + ']').textContent = forma[k](a[k]); const d = (a[k] - real[k]) / Math.abs(real[k]) * 100, s = raiz.querySelector('[data-dif=' + k + ']'), bom = /custo|material|fixo/.test(k) ? d < 0 : d > 0; s.textContent = Math.abs(d) < .5 ? '' : Math.abs(Math.round(d)) + '% ' + (d > 0 ? 'a mais' : 'a menos'); s.dataset.tipo = bom ? 'ok' : 'erro'; }
+    raiz.querySelector('.pp-l-raiz').toggleAttribute('data-ruim', a.lucro < 0); raiz.querySelector('[data-volta]').disabled = campos.every(c => +c.value === inicio[c.name]);
+  };
+  raiz.addEventListener('input', mostra);
+  raiz.addEventListener('change', async e => { let k = e.target.name; while (PAI[k]) { await PaperUI.correr('#l-ca-' + k, '#l-ca-' + PAI[k]); k = PAI[k]; } });
+  raiz.querySelector('[data-volta]').addEventListener('click', () => { campos.forEach(c => { c.value = inicio[c.name]; PaperUI.atualizar(c.parentElement); }); mostra(); }); mostra();
+}</script>` },
+{ id: 'l-verba', k: 'L115', g: 'Entender e decidir', n: 'Mesa de controles', b: 'layout console mixer verba orçamento canais fader alocação simulador', d: 'Uma verba fixa repartida em colunas. Subir uma desce as outras, e o visor mostra o resultado.', a: ['entrada'], js: 1, l: 1, h: `
+<div class="pp-l" id="l-ve"><div class="pp-l-console" data-pp-papel="kraft">
+<header><div><h2>Verba de abril</h2><p>R$ 12.000 em seis canais</p></div><div class="pp-l-visor" role="status"><div><span>Pedidos previstos</span><strong data-pedidos></strong></div><div><span>Custo de cada um</span><strong data-custo></strong></div></div></header>
+<div class="pp-l-faders">
+${CANAIS.map(([n, v]) => `  <div class="pp-l-fader"><output></output><span class="pp-coluna"><input type="range" min="0" max="8000" step="100" value="${v}" aria-label="${n}, em reais"></span><strong>${n}</strong><small></small><button type="button" class="pp-botao pp-pequeno" data-trava aria-pressed="false" aria-label="Travar ${n}">Travar</button></div>`).join('\n')}
+</div>
+<footer><button type="button" class="pp-botao pp-cor" data-melhor>Buscar mais pedidos</button><button type="button" class="pp-botao" data-igual>Partes iguais</button><button type="button" class="pp-botao pp-texto" data-volta>Voltar ao começo</button></footer>
+</div></div>
+<script>{
+  const raiz = document.querySelector('#l-ve'), F = [...raiz.querySelectorAll('.pp-l-fader')], C = F.map(f => f.querySelector('input')), INI = ${JSON.stringify(CANAIS.map(c => c[1]))}, MEIO = ${JSON.stringify(CANAIS.map(c => c[2]))}, TETO = [190, 160, 70, 90, 80, 60], TOTAL = 12000; let v = [...INI];
+  const pedidos = (i, x) => TETO[i] * x / (x + MEIO[i] / 2), solto = i => F[i].querySelector('button').getAttribute('aria-pressed') !== 'true';
+  const mostra = () => { let t = 0; F.forEach((f, i) => { const p = pedidos(i, v[i]); t += p; C[i].value = v[i]; f.querySelector('output').textContent = 'R$ ' + v[i].toLocaleString('pt-BR'); f.querySelector('small').textContent = Math.round(p) + ' pedidos'; f.querySelector('.pp-coluna').style.setProperty('--pp-v', v[i] / 8000); }); raiz.querySelector('[data-pedidos]').textContent = Math.round(t); raiz.querySelector('[data-custo]').textContent = 'R$ ' + (TOTAL / t).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+  // o que um canal ganha sai dos outros soltos, na proporção do que cada um tem
+  const poe = (i, novo) => {
+    const outros = v.map((_, k) => k).filter(k => k !== i && solto(k)), tem = outros.reduce((s, k) => s + v[k], 0); if (!outros.length) return mostra();
+    novo = Math.max(v[i] + tem - outros.length * 8000, Math.min(novo, v[i] + tem)); const sobra = v[i] + tem - novo; let resta = sobra;
+    outros.forEach((k, n) => { const x = n === outros.length - 1 ? resta : Math.min(8000, Math.round((tem ? v[k] / tem : 1 / outros.length) * sobra / 100) * 100); v[k] = Math.min(x, resta); resta -= v[k]; }); v[i] = novo;
+    const f = v.map((x, k) => k).find(k => v[k] > 8000); if (f !== undefined) { let e = v[f] - 8000; v[f] = 8000; for (const k of outros) { const c = Math.min(e, 8000 - v[k]); if (k !== f) { v[k] += c; e -= c; } } } mostra();
+  };
+  C.forEach((c, i) => c.addEventListener('input', () => poe(i, +c.value)));
+  const anda = para => { const de = [...v], t0 = performance.now(), dur = PaperUI.util.calmo() ? 1 : 420; const q = t => { const k = Math.min(1, (t - t0) / dur), s = 1 - (1 - k) ** 3; v = de.map((d, i) => Math.round((d + (para[i] - d) * s) / 100) * 100); if (k === 1) v = [...para]; mostra(); if (k < 1) requestAnimationFrame(q); }; requestAnimationFrame(q); };
+  const livres = () => v.map((_, k) => k).filter(solto), verba = () => TOTAL - v.reduce((s, x, k) => s + (solto(k) ? 0 : x), 0);
+  raiz.querySelector('[data-melhor]').addEventListener('click', () => { const n = v.map((x, k) => solto(k) ? 0 : x), l = livres(); let r = verba(); while (r > 0 && l.length) { const k = l.filter(k => n[k] < 8000).reduce((a, b) => pedidos(b, n[b] + 100) - pedidos(b, n[b]) > pedidos(a, n[a] + 100) - pedidos(a, n[a]) ? b : a); n[k] += 100; r -= 100; } anda(n); });
+  raiz.querySelector('[data-igual]').addEventListener('click', () => { const l = livres(), n = [...v]; let r = verba(); l.forEach((k, i) => { n[k] = Math.round(r / (l.length - i) / 100) * 100; r -= n[k]; }); anda(n); });
+  const destrava = b => { b.setAttribute('aria-pressed', 'false'); b.textContent = 'Travar'; b.parentElement.removeAttribute('data-preso'); };
+  raiz.querySelector('[data-volta]').addEventListener('click', () => { raiz.querySelectorAll('[data-trava]').forEach(destrava); C.forEach(c => c.disabled = false); anda(INI); });
+  raiz.querySelectorAll('[data-trava]').forEach((b, i) => b.addEventListener('click', () => { const s = b.getAttribute('aria-pressed') !== 'true'; if (s) { b.setAttribute('aria-pressed', 'true'); b.textContent = 'Travado'; b.parentElement.dataset.preso = ''; } else destrava(b); C[i].disabled = s; })); mostra();
+}</script>` },
+{ id: 'l-automacao', k: 'L116', g: 'Entender e decidir', n: 'Bancada de automação', b: 'layout workflow builder nós fluxo regra gatilho automação execução node canvas', d: 'Passos ligados por barbante sobre papel quadriculado. Teste um pedido e veja por onde ele passa.', a: ['dados', 'pecas'], js: 1, l: 1, h: `
+<div class="pp-l" id="l-au"><div class="pp-l-bancada">
+<header class="pp-l-linha"><div><h2>Aprovar pedidos</h2><p class="pp-suave" data-uso>Usada 48 vezes neste mês</p></div><label class="pp-opcao"><input class="pp-chave" type="checkbox" role="switch" checked> <span>Ligada</span></label></header>
+<div class="pp-p-ligados pp-l-quadriculado">
+${PASSOS.map(([i, l, x, y, r, t, c]) => `  <button type="button" class="pp-l-passo" id="l-au-${i}"${l ? ` data-liga="#l-au-${l}"` : ''} style="--x:${x}%;--y:${y}%;--c:${c}" aria-pressed="${i === 'a'}"><small>${r}</small><strong>${t}</strong><i></i></button>`).join('\n')}
+</div>
+<section class="pp-l-teste"><div><h3>Testar com um pedido de</h3>${segm('l-au-v', 'Valor do pedido', [['120', 'R$ 120'], ['800', 'R$ 800']])}<button type="button" class="pp-botao pp-cor" data-testa>Testar</button></div>
+<div><h3 data-nome></h3><dl class="pp-detalhes"><dt>Recebe</dt><dd data-entra></dd><dt>Entrega</dt><dd data-sai></dd></dl></div>
+<div><h3>Últimos testes</h3><ol class="pp-l-rodadas"><li>Nenhum ainda</li></ol></div></section>
+</div></div>
+<script>{
+  const raiz = document.querySelector('#l-au'), P = [...raiz.querySelectorAll('.pp-l-passo')], S = i => raiz.querySelector('#l-au-' + i), b = raiz.querySelector('[data-testa]'), lista = raiz.querySelector('ol'); let sel = S('a'), n = 0;
+  const INFO = { a: ['Um pedido novo da loja', v => 'Pedido 311, R$ ' + v], b: ['O valor do pedido', v => v > 500 ? 'Sim, passa de R$ 500' : 'Não passa de R$ 500'], c: ['Pedidos acima de R$ 500', v => 'A resposta da Ana'], d: ['Pedidos até R$ 500', v => 'Pedido aprovado'], e: ['O pedido aprovado', v => 'E-mail para o cliente'] };
+  const valor = () => +raiz.querySelector('[name=l-au-v]:checked').value;
+  const mostra = () => { const [e, s] = INFO[sel.id.slice(-1)]; P.forEach(p => p.setAttribute('aria-pressed', p === sel)); raiz.querySelector('[data-nome]').textContent = sel.querySelector('strong').textContent; raiz.querySelector('[data-entra]').textContent = e; raiz.querySelector('[data-sai]').textContent = s(valor()); };
+  P.forEach(p => p.addEventListener('click', () => { sel = p; mostra(); })); const limpa = () => P.forEach(p => { delete p.dataset.feito; p.removeAttribute('data-solto'); p.querySelector('i').textContent = ''; });
+  raiz.addEventListener('change', e => { if (e.target.type === 'radio') { limpa(); mostra(); } else { e.target.nextElementSibling.textContent = e.target.checked ? 'Ligada' : 'Desligada'; raiz.querySelector('.pp-l-quadriculado').toggleAttribute('data-parada', !e.target.checked); } });
+  b.addEventListener('click', async () => {
+    if (b.ariaBusy === 'true') return; b.ariaBusy = 'true'; limpa(); const v = valor(), rota = ['a', 'b', v > 500 ? 'c' : 'd', 'e']; S(v > 500 ? 'd' : 'c').setAttribute('data-solto', '');
+    for (let i = 0; i < 4; i++) { if (!raiz.isConnected) return; sel = S(rota[i]); sel.dataset.feito = ''; sel.querySelector('i').textContent = 'Feito'; mostra(); if (i < 3) { await new Promise(f => setTimeout(f, 260)); await PaperUI.correr('#l-au-' + rota[i], '#l-au-' + rota[i + 1]); } }
+    if (!n++) lista.innerHTML = ''; const li = document.createElement('li'); li.textContent = 'Teste ' + n + ', R$ ' + v + ': ' + (v > 500 ? 'foi para a Ana' : 'aprovado na hora'); lista.prepend(li); if (lista.children.length > 3) lista.lastElementChild.remove(); b.ariaBusy = 'false';
+  }); mostra();
+}</script>` },
+{ id: 'l-conferencia', k: 'L117', g: 'Entender e decidir', n: 'Conferência de contas', b: 'layout conciliação bancária extrato livro-caixa reconciliation match diferença', d: 'Dois livros abertos frente a frente. Escolha dos dois lados, e o que fecha é preso com clipe.', a: ['dados'], js: 1, l: 1, h: `
+<div class="pp-l" id="l-co"><div class="pp-l-confere">
+<header class="pp-l-linha"><div><h2>Conferir março</h2><p class="pp-suave" role="status" data-resta></p></div><button type="button" class="pp-botao" data-sugere>Achar um par</button></header>
+<div class="pp-l-so-estreita">${segm('l-co-l', 'Livro à mostra', [['b', 'Banco'], ['l', 'Livro']])}</div>
+<div class="pp-l-livros" data-ver="b">
+  <section><h3>Extrato do banco</h3><ul>${conta(BANCO, 'b')}</ul></section>
+  <section><h3>Livro da loja</h3><ul>${conta(LIVRO, 'l')}</ul></section>
+</div>
+<div class="pp-l-fecho" role="status"><span>Banco <b data-soma="b"></b></span><span>Livro <b data-soma="l"></b></span><strong data-dif></strong><button type="button" class="pp-botao pp-cor" data-prende disabled>Prender</button></div>
+<section class="pp-l-presos" hidden><h3>Conferidos</h3><ul></ul></section>
+</div></div>
+<script>{
+  const raiz = document.querySelector('#l-co'), B = [...raiz.querySelectorAll('.pp-l-livros button')], N = v => (Math.round(v * 100) / 100 || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 }), pres = raiz.querySelector('[data-prende]'), presos = raiz.querySelector('.pp-l-presos'), livros = raiz.querySelector('.pp-l-livros');
+  const livres = l => B.filter(b => b.dataset.lado === l && !b.parentElement.hidden), sel = l => livres(l).filter(b => b.getAttribute('aria-pressed') === 'true'), soma = a => a.reduce((s, b) => s + +b.dataset.valor, 0);
+  const mostra = () => {
+    const b = sel('b'), l = sel('l'), d = Math.round((soma(b) - soma(l)) * 100) / 100, dois = b.length && l.length; raiz.querySelector('[data-soma=b]').textContent = N(soma(b)); raiz.querySelector('[data-soma=l]').textContent = N(soma(l));
+    const x = raiz.querySelector('[data-dif]'); x.textContent = !dois ? 'Escolha dos dois lados' : d ? 'Diferença de ' + N(Math.abs(d)) : 'Fecha certo'; x.dataset.tipo = !dois ? '' : d ? 'erro' : 'ok'; pres.disabled = !dois; pres.textContent = dois && d ? 'Prender com ajuste' : 'Prender'; pres.ajuste = d;
+    const n = livres('b').length; raiz.querySelector('[data-resta]').textContent = n ? n + (n === 1 ? ' linha do banco sem par' : ' linhas do banco sem par') : 'Tudo conferido';
+  };
+  B.forEach(b => b.addEventListener('click', () => { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); mostra(); }));
+  raiz.addEventListener('change', e => livros.dataset.ver = e.target.value);
+  raiz.querySelector('[data-sugere]').addEventListener('click', () => {
+    B.forEach(b => b.setAttribute('aria-pressed', 'false')); const L = livres('l');
+    for (const b of livres('b')) { const v = +b.dataset.valor, um = L.find(x => +x.dataset.valor === v), par = um ? [um] : L.flatMap((x, i) => L.slice(i + 1).map(y => [x, y])).find(p => Math.abs(soma(p) - v) < .005); if (par) { [b, ...par].forEach(x => x.setAttribute('aria-pressed', 'true')); return mostra(); } }
+    const b = livres('b')[0]; if (b) { const v = +b.dataset.valor, perto = L.sort((x, y) => Math.abs(x.dataset.valor - v) - Math.abs(y.dataset.valor - v))[0]; [b, perto].forEach(x => x?.setAttribute('aria-pressed', 'true')); mostra(); PaperUI.aviso('Nenhum par fecha certo. Este é o mais próximo.', { tipo: 'atencao' }); } else PaperUI.aviso('Não falta nada para conferir.', { tipo: 'ok' });
+  });
+  pres.addEventListener('click', () => {
+    const g = [...sel('b'), ...sel('l')], li = document.createElement('li'); li.innerHTML = '<div>' + g.map(b => '<span>' + b.querySelector('span').textContent + '</span>').join('') + (pres.ajuste ? '<span>Ajuste de ' + N(pres.ajuste) + '</span>' : '') + '</div><b>' + N(soma(sel('b'))) + '</b><button type="button" class="pp-botao pp-pequeno">Soltar</button>';
+    g.forEach(b => { b.setAttribute('aria-pressed', 'false'); b.parentElement.hidden = true; }); presos.hidden = false; presos.querySelector('ul').prepend(li); mostra(); li.querySelector('button').focus({ preventScroll: true });
+    li.querySelector('button').addEventListener('click', () => { g.forEach(b => b.parentElement.hidden = false); li.remove(); presos.hidden = !presos.querySelector('li'); mostra(); });
+  }); mostra();
+}</script>` },
+{ id: 'l-permissoes', k: 'L118', g: 'Administração', n: 'Papéis e permissões', b: 'layout matriz roles permissions acesso cargos rbac usuários admin', d: 'Cargos em colunas, ações em linhas e três estados em cada furo. Ao lado, o que aquele cargo enxerga.', a: [], js: 1, l: 1, h: `
+<div class="pp-l" id="l-pe"><div class="pp-l-acessos">
+<header class="pp-l-linha"><div><h2>Quem pode o quê</h2><div class="pp-l-legenda-furos"><span><i data-n="2"></i>Tudo</span><span><i data-n="1"></i>Só o que é seu</span><span><i data-n="0"></i>Nada</span></div></div></header>
+<div class="pp-l-so-estreita">${segm('l-pe-c', 'Cargo', CARGOS.map((c, i) => [String(i), c[0]]), '1')}</div>
+<div class="pp-l-matriz" data-ver="1"><table><thead><tr><td></td>${CARGOS.map((c, i) => `<th scope="col" data-col="${i}" style="--c:${c[2]}"><button type="button" aria-pressed="${i === 1}">${c[0]}<small>${c[1]} ${c[1] > 1 ? 'pessoas' : 'pessoa'}</small></button></th>`).join('')}</tr></thead>
+${REGRAS.map(([g, l]) => `<tbody><tr><th colspan="5" scope="rowgroup">${g}</th></tr>${l.map(([t, v]) => `<tr><th scope="row">${t}</th>${CARGOS.map((c, i) => `<td data-col="${i}"><button type="button" class="pp-l-furo" data-n="${v[i]}" data-acao="${t}" data-cargo="${c[0]}"${i ? '' : ' disabled'}></button></td>`).join('')}</tr>`).join('')}</tbody>`).join('\n')}
+</table></div>
+<aside class="pp-l-visao"><h3>O que <span data-cargo-visto></span> vê</h3><div class="pp-l-janelinha"><nav aria-label="Menu na visão do cargo"><ul></ul></nav><div><strong>Pedidos</strong><p data-frase></p><div class="pp-fila" data-botoes></div></div></div></aside>
+<div class="pp-l-salvar" hidden><strong role="status"></strong><div class="pp-fila"><button type="button" class="pp-botao" data-descarta>Desfazer</button><button type="button" class="pp-botao pp-cor" data-salva>Salvar</button></div></div>
+</div></div>
+<script>{
+  const raiz = document.querySelector('#l-pe'), F = [...raiz.querySelectorAll('.pp-l-furo')], cab = [...raiz.querySelectorAll('thead button')], barra = raiz.querySelector('.pp-l-salvar'), NOME = ['nada', 'só o que é seu', 'tudo'], CARGO = ['a dona', 'a gerência', 'a equipe de vendas', 'um convidado']; let ver = 1, salvo = F.map(f => f.dataset.n);
+  const mostra = () => {
+    F.forEach(f => f.setAttribute('aria-label', f.dataset.acao + ', ' + f.dataset.cargo + ': ' + NOME[f.dataset.n])); cab.forEach((b, i) => b.setAttribute('aria-pressed', i === ver)); raiz.querySelector('.pp-l-matriz').dataset.ver = ver; raiz.querySelectorAll('[data-col]').forEach(c => c.toggleAttribute('data-visto', +c.dataset.col === ver));
+    raiz.querySelectorAll('[name=l-pe-c]').forEach(r => r.checked = +r.value === ver); PaperUI.atualizar(raiz.querySelector('.pp-segmentado'));
+    const pode = Object.fromEntries(F.filter((f, i) => i % 4 === ver).map(f => [f.dataset.acao, +f.dataset.n])), menu = [['Pedidos', 'Ver pedidos'], ['Clientes', 'Ver clientes'], ['Relatórios', 'Ver relatórios'], ['Equipe', 'Convidar pessoas'], ['Conta bancária', 'Trocar conta bancária']];
+    raiz.querySelector('[data-cargo-visto]').textContent = CARGO[ver]; raiz.querySelector('.pp-l-janelinha ul').innerHTML = menu.map(m => '<li' + (pode[m[1]] ? '' : ' data-sem') + '>' + m[0] + (pode[m[1]] ? '' : '<span class="pp-oculto">, sem acesso</span>') + '</li>').join('');
+    raiz.querySelector('[data-frase]').textContent = ['Não abre esta página.', 'Vê 6 pedidos, os que são seus.', 'Vê todos os 128 pedidos.'][pode['Ver pedidos']];
+    raiz.querySelector('[data-botoes]').innerHTML = pode['Ver pedidos'] ? [['Editar', 'Editar pedidos'], ['Devolver', 'Devolver dinheiro']].filter(b => pode[b[1]]).map(b => '<span class="pp-selo">' + b[0] + '</span>').join('') : '';
+    const n = F.filter((f, i) => f.dataset.n !== salvo[i]).length; barra.hidden = !n; barra.querySelector('strong').textContent = n + (n === 1 ? ' mudança' : ' mudanças') + ' por salvar';
+  };
+  F.forEach((f, i) => f.addEventListener('click', () => { f.dataset.n = (+f.dataset.n + 2) % 3; ver = i % 4; mostra(); })); cab.forEach((b, i) => b.addEventListener('click', () => { ver = i; mostra(); }));
+  raiz.addEventListener('change', e => { ver = +e.target.value; mostra(); });
+  raiz.querySelector('[data-descarta]').addEventListener('click', () => { F.forEach((f, i) => f.dataset.n = salvo[i]); mostra(); }); raiz.querySelector('[data-salva]').addEventListener('click', () => { salvo = F.map(f => f.dataset.n); mostra(); PaperUI.aviso('Permissões salvas', { tipo: 'ok' }); }); mostra();
+}</script>` },
+{ id: 'l-cascata', k: 'L119', g: 'Administração', n: 'Colunas em cascata', b: 'layout miller columns catálogo categorias hierarquia navegador arquivos produtos', d: 'Cada escolha abre a folha seguinte, e o caminho inteiro continua à vista. Setas do teclado também andam.', a: ['dados'], js: 1, l: 1, h: `
+<div class="pp-l" id="l-cs"><div class="pp-l-cascata">
+<header class="pp-l-linha"><h2>Catálogo</h2><button type="button" class="pp-botao" data-volta-nivel>Voltar um nível</button></header>
+<div class="pp-l-colunas"></div>
+</div></div>
+<script>{
+  const raiz = document.querySelector('#l-cs'), area = raiz.querySelector('.pp-l-colunas'), LOJA = ${JSON.stringify(LOJA)}, ehPasta = n => Array.isArray(n[1]), quantos = n => ehPasta(n) ? n[1].reduce((s, x) => s + quantos(x), 0) : 1; let via = [0, 0, 0];
+  const no = p => p.reduce((n, i) => n[1][i], LOJA);
+  const folha = (n, k) => ehPasta(n) ? '<h3>' + n[0] + '</h3><ul>' + n[1].map((x, i) => '<li><button type="button" data-k="' + k + '" data-i="' + i + '"' + (via[k] === i ? ' aria-current="true"' : '') + '><span>' + x[0] + '</span><small>' + (ehPasta(x) ? quantos(x) : 'R$ ' + x[1]) + '</small></button></li>').join('') + '</ul>'
+    : '<div class="pp-l-capa" style="--c:' + n[3] + '"></div><h3>' + n[0] + '</h3><dl class="pp-detalhes"><dt>Preço</dt><dd>R$ ' + n[1] + ',00</dd><dt>Estoque</dt><dd>' + n[2] + '</dd></dl><div class="pp-numero"><button type="button" class="pp-botao" data-pp-passo="-1" aria-label="Tirar dez">−</button><input type="number" value="' + n[2] + '" min="' + n[2] % 10 + '" max="9999" step="10" aria-label="Estoque"><button type="button" class="pp-botao" data-pp-passo="1" aria-label="Somar dez">+</button></div>';
+  const mostra = (de = 0, foco) => {
+    while (area.children.length > Math.max(de, 0)) area.lastElementChild.remove();
+    for (let k = area.children.length; k <= via.length; k++) { const s = document.createElement('section'); s.style.setProperty('--k', k); s.innerHTML = folha(no(via.slice(0, k)), k); if (!ehPasta(no(via.slice(0, k)))) s.className = 'pp-l-item'; if (de) s.dataset.entra = ''; area.append(s); }
+    raiz.querySelector('[data-volta-nivel]').disabled = !via.length; area.scrollTo({ left: 1e4, behavior: de && !PaperUI.util.calmo() ? 'smooth' : 'auto' }); if (foco) area.querySelector('[data-k="' + foco[0] + '"][data-i="' + foco[1] + '"]')?.focus({ preventScroll: true });
+  };
+  const escolhe = (k, i) => { via = [...via.slice(0, k), i]; area.children[k].querySelectorAll('button').forEach((b, n) => n === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')); mostra(k + 1, [k, i]); };
+  area.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) escolhe(+b.dataset.k, +b.dataset.i); });
+  area.addEventListener('input', e => { const n = no(via); n[2] = +e.target.value; e.target.closest('section').querySelector('dd:last-of-type').textContent = n[2]; });
+  area.addEventListener('keydown', e => { const b = e.target.closest('[data-k]'); if (!b) return; const k = +b.dataset.k, i = +b.dataset.i, n = area.children[k].querySelectorAll('button').length; if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); escolhe(k, Math.max(0, Math.min(n - 1, i + (e.key === 'ArrowDown' ? 1 : -1)))); } if (e.key === 'ArrowRight' && ehPasta(no([...via.slice(0, k), i]))) { e.preventDefault(); if (via[k] !== i) escolhe(k, i); escolhe(k + 1, via[k + 1] ?? 0); } if (e.key === 'ArrowLeft' && k) { e.preventDefault(); via = via.slice(0, k); mostra(k, [k - 1, via[k - 1]]); } });
+  raiz.querySelector('[data-volta-nivel]').addEventListener('click', () => { const k = via.length - 1; via.pop(); area.children[k].querySelector('[aria-current]')?.removeAttribute('aria-current'); mostra(k + 1); }); mostra();
+}</script>` },
+{ id: 'l-gaveta', k: 'L120', g: 'Administração', n: 'Gaveta de fichas', b: 'layout arquivo gaveta clientes cadastro crm card catalog drawer usuários', d: 'Um registro por ficha, em uma gaveta de arquivo. Folheie, busque pelo nome ou puxe pela orelha.', a: [], js: 1, l: 1, h: `
+<div class="pp-l" id="l-ga"><div class="pp-l-arquivo">
+<header class="pp-l-linha"><h2>Clientes</h2><label class="pp-busca"><span class="pp-oculto">Buscar cliente</span><input class="pp-entrada" type="search" placeholder="Buscar pelo nome"><button type="button" data-pp-limpa aria-label="Limpar busca"></button></label></header>
+<div class="pp-l-gaveta" tabindex="0" role="group" aria-label="Fichas. Use as setas para folhear">
+${PESSOAS.map(([n, p, s, t], i) => `  <article style="--aba:${i % 5}"><button type="button" class="pp-l-orelha" aria-label="Puxar ${n}">${n.split(' ')[0]}</button><div><h3>${n}</h3><dl><dt>Plano</dt><dd>${p}</dd><dt>Pagamento</dt><dd><span class="pp-selo" data-tipo="${s === 'Em dia' ? 'ok' : 'erro'}">${s}</span></dd><dt>Histórico</dt><dd>${t}</dd></dl></div></article>`).join('\n')}
+  <p hidden>Nenhuma ficha com esse nome.</p>
+  <div class="pp-l-frente"><button type="button" class="pp-botao pp-redondo" data-vai="-1" aria-label="Ficha anterior">${ic('m15 6-6 6 6 6')}</button><strong role="status"></strong><button type="button" class="pp-botao pp-redondo" data-vai="1" aria-label="Próxima ficha">${ic('m9 6 6 6-6 6')}</button></div>
+</div>
+<div class="pp-fila pp-l-acoes-ficha"><button type="button" class="pp-botao pp-cor" data-cobra></button><button type="button" class="pp-botao" data-marca aria-pressed="false">Marcar ficha</button></div>
+</div></div>
+<script>{
+  const raiz = document.querySelector('#l-ga'), G = raiz.querySelector('.pp-l-gaveta'), T = [...G.querySelectorAll('article')], cobra = raiz.querySelector('[data-cobra]'), marca = raiz.querySelector('[data-marca]'); let vis = [...T], i = 2;
+  const mostra = () => {
+    T.forEach(f => { const k = vis.indexOf(f), d = k - i; f.hidden = k < 0; f.style.setProperty('--d', Math.max(0, d)); f.toggleAttribute('data-antes', d < 0); f.toggleAttribute('data-frente', d === 0); f.style.zIndex = 40 - d; f.firstElementChild.tabIndex = d < 0 ? -1 : 0; f.lastElementChild.inert = d !== 0; f.toggleAttribute('data-longe', d > 6); });
+    const f = vis[i]; G.querySelector('p').hidden = !!f; raiz.querySelector('.pp-l-frente strong').textContent = f ? 'Ficha ' + (i + 1) + ' de ' + vis.length : 'Vazio'; raiz.querySelector('[data-vai="-1"]').disabled = i < 1; raiz.querySelector('[data-vai="1"]').disabled = i > vis.length - 2;
+    cobra.hidden = marca.hidden = !f; if (!f) return; const deve = f.querySelector('.pp-selo').dataset.tipo === 'erro'; cobra.textContent = deve ? 'Registrar pagamento' : 'Escrever para ' + f.querySelector('h3').textContent.split(' ')[0]; const m = 'marcada' in f.dataset; marca.setAttribute('aria-pressed', m); marca.textContent = m ? 'Tirar a marca' : 'Marcar ficha';
+  };
+  const vai = n => { i = Math.max(0, Math.min(vis.length - 1, n)); mostra(); };
+  T.forEach(f => f.firstElementChild.addEventListener('click', () => vai(vis.indexOf(f)))); raiz.querySelectorAll('[data-vai]').forEach(b => b.addEventListener('click', () => vai(i + +b.dataset.vai)));
+  G.addEventListener('keydown', e => { const m = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 }[e.key]; if (m) { e.preventDefault(); vai(i + m); } });
+  const S = s => s.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase(); raiz.querySelector('input').addEventListener('input', e => { vis = T.filter(f => S(f.querySelector('h3').textContent).includes(S(e.target.value.trim()))); i = 0; mostra(); });
+  cobra.addEventListener('click', () => { const s = vis[i].querySelector('.pp-selo'), n = vis[i].querySelector('h3').textContent; if (s.dataset.tipo === 'erro') { s.dataset.tipo = 'ok'; s.textContent = 'Em dia'; mostra(); PaperUI.aviso('Pagamento de ' + n + ' registrado', { tipo: 'ok' }); } else PaperUI.aviso('Abriria uma mensagem para ' + n + '.'); });
+  marca.addEventListener('click', () => { vis[i].toggleAttribute('data-marcada'); mostra(); }); mostra();
+}</script>` },
+{ id: 'l-auditoria', k: 'L121', g: 'Administração', n: 'Fita de auditoria', b: 'layout audit log histórico registro atividades bobina segurança quem fez', d: 'Tudo o que mudou, em uma fita contínua. Abra uma linha para ver o antes e o depois, ou desfazer.', a: [], js: 1, l: 1, h: `
+<div class="pp-l" id="l-fi"><div class="pp-l-auditoria">
+<header><h2>O que mudou</h2><p class="pp-suave" role="status" data-conta></p>
+<div class="pp-l-quem" role="radiogroup" aria-label="Quem fez">${[['', 'Todos'], ['Rui', 'Rui'], ['Clara', 'Clara'], ['Davi', 'Davi'], ['Sistema', 'Sistema']].map(([v, t]) => `<label class="pp-chip"><input type="radio" name="l-fi-q" value="${v}"${v ? '' : ' checked'}>${t}</label>`).join('')}</div>
+<label class="pp-opcao"><input class="pp-chave" type="checkbox" role="switch"> Só o que pede atenção</label></header>
+<div class="pp-l-bobina"><div class="pp-l-rolo" aria-hidden="true"></div><div class="pp-l-fita">
+${FITA.map(([d, l]) => `<section><h3>${d}</h3><ul>${l.map(([h, q, t, a, b, g]) => `<li data-quem="${q}"${g ? ' data-grave' : ''}><time>${h}</time><div>${a || b ? `<button type="button" aria-expanded="false"><strong>${q}</strong> ${t}</button><div class="pp-l-mudou" hidden><dl>${a ? `<dt>Antes</dt><dd>${a}</dd>` : ''}<dt>${a ? 'Depois' : 'Onde'}</dt><dd>${b}</dd></dl>${a ? '<button type="button" class="pp-botao pp-pequeno" data-desfaz>Desfazer</button>' : '<button type="button" class="pp-botao pp-pequeno" data-fecha-sessao>Encerrar o acesso</button>'}</div>` : `<p><strong>${q}</strong> ${t}</p>`}</div></li>`).join('')}</ul></section>`).join('\n')}
+<p data-vazio hidden>Nada aqui com esse filtro.</p></div></div>
+</div></div>
+<script>{
+  const raiz = document.querySelector('#l-fi'), fita = raiz.querySelector('.pp-l-fita');
+  const filtra = () => { const q = raiz.querySelector('[name=l-fi-q]:checked').value, g = raiz.querySelector('[role=switch]').checked, li = [...fita.querySelectorAll('li')]; li.forEach(l => l.hidden = q && l.dataset.quem !== q || g && !('grave' in l.dataset)); fita.querySelectorAll('section').forEach(s => s.hidden = !s.querySelector('li:not([hidden])')); const n = li.filter(l => !l.hidden).length; raiz.querySelector('[data-conta]').textContent = n + (n === 1 ? ' registro' : ' registros') + ' em dois dias'; fita.querySelector('[data-vazio]').hidden = !!n; };
+  raiz.addEventListener('change', filtra);
+  const imprime = (quem, texto) => { const li = document.createElement('li'), a = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }); li.dataset.quem = quem; li.innerHTML = '<time>' + a + '</time><div><p><strong>' + quem + '</strong> ' + texto + '</p></div>'; fita.querySelector('ul').prepend(li); filtra(); if (li.hidden || PaperUI.util.calmo()) return; const h = li.offsetHeight; li.parentElement.parentElement.animate([{ transform: 'translateY(-' + h + 'px)' }, { transform: 'none' }], { duration: 420, easing: 'steps(6)' }); };
+  fita.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return; if (b.hasAttribute('aria-expanded')) { const v = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', v); b.nextElementSibling.hidden = !v; return; }
+    const li = b.closest('li'), t = li.querySelector('[aria-expanded]').textContent; b.disabled = true; li.dataset.desfeito = ''; if ('desfaz' in b.dataset) { b.textContent = 'Desfeito'; imprime('Você', 'desfez: ' + t); } else { b.textContent = 'Encerrado'; imprime('Você', 'encerrou o acesso de Davi no celular'); }
+  }); filtra();
+}</script>` },
+{ id: 'l-boletim', k: 'L122', g: 'Institucional', n: 'Boletim da direção', b: 'layout sóbrio institucional jornal oficial resumo executivo semanal diretoria relatório gazette', d: 'A semana em uma página de jornal: a notícia, os números, o que foi decidido e o que falta decidir.', a: [], js: 1, l: 1, h: `
+<div class="pp-l pp-l-sobrio" id="l-bo"><article class="pp-l-boletim">
+<header>${brasao}<p>Instituto de Vila Serena</p><h2>Boletim da direção</h2><div><button type="button" class="pp-botao pp-texto" data-vai="-1">Edição anterior</button><span role="status" data-edicao></span><button type="button" class="pp-botao pp-texto" data-vai="1">Próxima edição</button></div></header>
+<section data-manchete><h3></h3><p></p><footer><button type="button" class="pp-botao pp-cor" data-ciente>Dar ciência</button><p hidden></p></footer></section>
+<section><h4>Números da semana</h4><table><thead><tr><th></th><th scope="col">Agora</th><th scope="col">Antes</th></tr></thead><tbody></tbody></table></section>
+<section><h4>Decidido</h4><ul data-decidido></ul><h4>Falta decidir</h4><ul data-falta></ul></section>
+</article></div>
+<script>{
+  const raiz = document.querySelector('#l-bo'), E = ${JSON.stringify(EDICOES)}, S = s => raiz.querySelector(s), ciente = {}; let i = E.length - 1;
+  const mostra = () => {
+    const [n, quando, t, p, num, dec, falta] = E[i]; S('[data-edicao]').textContent = 'Nº ' + n + ', ' + quando; S('h3').textContent = t; S('[data-manchete]>p').textContent = p;
+    S('tbody').innerHTML = num.map(l => '<tr><th scope="row">' + l[0] + '</th><td>' + l[1] + '</td><td>' + l[2] + '</td></tr>').join(''); S('[data-decidido]').innerHTML = dec.map(x => '<li>' + x + '</li>').join(''); S('[data-falta]').innerHTML = falta.map(x => '<li>' + x + '</li>').join('');
+    S('[data-vai="-1"]').disabled = !i; S('[data-vai="1"]').disabled = i === E.length - 1; S('[data-ciente]').hidden = !!ciente[n]; const c = S('footer p'); c.hidden = !ciente[n]; c.textContent = ciente[n] || '';
+  };
+  raiz.querySelectorAll('[data-vai]').forEach(b => b.addEventListener('click', () => { i += +b.dataset.vai; mostra(); }));
+  S('[data-ciente]').addEventListener('click', () => { ciente[E[i][0]] = 'Ciente em ' + new Date().toLocaleString('pt-BR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }); mostra(); }); mostra();
+}</script>` },
+{ id: 'l-metas', k: 'L123', g: 'Institucional', n: 'Plano e metas', b: 'layout sóbrio planejamento estratégico objetivos indicadores scorecard okr trimestre', d: 'O plano do ano em uma folha pautada. O traço mostra onde a meta deveria estar em cada trimestre.', a: [], js: 1, l: 1, h: `
+<div class="pp-l pp-l-sobrio" id="l-me"><div class="pp-l-plano">
+<header class="pp-l-linha"><div><h2>Plano de 2026</h2><p role="status" data-resumo></p></div>${segm('l-me-t', 'Trimestre', [['0', '1º tri'], ['1', '2º tri'], ['2', '3º tri'], ['3', '4º tri']], '2')}</header>
+<label class="pp-opcao"><input class="pp-caixa" type="checkbox" data-so> Mostrar só o que está atrasado</label>
+${PLANO_M.map(([r, o, l]) => `<section><b aria-hidden="true">${r}</b><div><h3>${o}</h3><ul>${l.map(([n, u, m, v, q, j]) => `<li data-meta="${m}" data-v="${v}" data-u="${u}"><button type="button" aria-expanded="false"><strong>${n}</strong><span data-diz></span><i aria-hidden="true"></i><em></em></button><p hidden>${j} <span>Responde: ${q}.</span></p></li>`).join('')}</ul></div></section>`).join('\n')}
+<p data-vazio hidden>Nenhuma meta atrasada neste trimestre.</p>
+</div></div>
+<script>{
+  const raiz = document.querySelector('#l-me'), li = [...raiz.querySelectorAll('li')];
+  const mostra = () => {
+    const t = +raiz.querySelector('[name=l-me-t]:checked').value, so = raiz.querySelector('[data-so]').checked, conta = [0, 0, 0];
+    li.forEach(l => { const m = +l.dataset.meta, v = +l.dataset.v.split(',')[t], esp = (t + 1) / 4, k = v / m, n = l.dataset.u.startsWith('%') && m > 50 ? (k >= .97 ? 0 : k >= .85 ? 1 : 2) : k >= esp ? 0 : k >= esp * .8 ? 1 : 2; conta[n]++; l.dataset.nivel = n; l.style.setProperty('--v', Math.min(1, k)); l.style.setProperty('--e', l.dataset.u.startsWith('%') && m > 50 ? 1 : esp); l.querySelector('[data-diz]').textContent = v + ' de ' + m + ' ' + l.dataset.u; l.querySelector('em').textContent = ['No prazo', 'Atenção', 'Atrasada'][n]; l.hidden = so && !n; });
+    raiz.querySelectorAll('section').forEach(s => s.hidden = !s.querySelector('li:not([hidden])')); raiz.querySelector('[data-vazio]').hidden = li.some(l => !l.hidden); raiz.querySelector('[data-resumo]').textContent = conta[0] + ' no prazo, ' + conta[1] + ' em atenção, ' + conta[2] + (conta[2] === 1 ? ' atrasada' : ' atrasadas');
+  };
+  raiz.addEventListener('change', mostra); li.forEach(l => l.firstElementChild.addEventListener('click', e => { const b = l.firstElementChild, v = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', v); l.lastElementChild.hidden = !v; })); mostra();
+}</script>` },
+{ id: 'l-prazos', k: 'L124', g: 'Institucional', n: 'Régua de prazos', b: 'layout sóbrio ouvidoria prazo legal sla vencimento 30 dias régua casos', d: 'Cada caso pendurado no dia em que está. Quem passa da linha venceu; dá para responder ou prorrogar uma vez.', a: ['dados'], js: 1, l: 1, h: `
+<div class="pp-l pp-l-sobrio" id="l-pz"><div class="pp-l-prazos">
+<header><h2>Prazos da ouvidoria</h2><p role="status" data-resumo></p></header>
+<div class="pp-l-regua"><ol aria-label="Casos, do mais urgente ao mais novo">${[...CASOS].sort((a, b) => b[2] - a[2]).map(([n, t, d]) => `<li data-dias="${d}" data-limite="30"><button type="button"><strong>${n}</strong><span>${t}</span><small></small></button></li>`).join('')}</ol><div class="pp-l-escala" aria-hidden="true">${[0, 5, 10, 15, 20, 25, 30, 35].map(n => `<span style="--n:${n}">${n}</span>`).join('')}</div></div>
+<section class="pp-l-caso"><div><h3></h3><p></p></div><dl class="pp-detalhes"><dt>Dias corridos</dt><dd data-corridos></dd><dt>Prazo</dt><dd data-prazo></dd></dl><div class="pp-fila"><button type="button" class="pp-botao pp-cor" data-responde>Responder</button><button type="button" class="pp-botao pp-contorno" data-prorroga></button></div></section>
+</div></div>
+<script>{
+  const raiz = document.querySelector('#l-pz'), S = s => raiz.querySelector(s), li = [...raiz.querySelectorAll('li')]; let atual = li[1];
+  const falta = l => l.dataset.limite - l.dataset.dias, dias = n => n + (n === 1 ? ' dia' : ' dias');
+  const mostra = () => {
+    const vis = li.filter(l => l.isConnected).sort((a, b) => falta(a) - falta(b)), fim = []; if (!vis.includes(atual)) atual = vis[0];
+    // cada caso desce até a primeira fileira em que cabe
+    [...vis].sort((a, b) => falta(b) - falta(a)).forEach(l => { const x = (35 - Math.min(35, falta(l) + 5)) / 35 * 100, f = falta(l), larg = 180 / (l.parentElement.offsetWidth || 1150) * 100, pos = Math.min(x, 100 - larg); let k = 0; while (fim[k] !== undefined && pos - fim[k] < larg) k++; fim[k] = pos; l.style.cssText = '--x:' + x + ';--k:' + k; l.dataset.nivel = f < 0 ? 'vencido' : f <= 5 ? 'perto' : 'folga'; l.querySelector('small').textContent = f < 0 ? 'venceu há ' + dias(-f) : f === 0 ? 'vence hoje' : 'faltam ' + dias(f); l.firstElementChild.setAttribute('aria-pressed', l === atual); });
+    S('.pp-l-regua').style.setProperty('--linhas', fim.length); const n = vis.filter(l => falta(l) < 0).length, p = vis.filter(l => falta(l) >= 0 && falta(l) <= 5).length; S('[data-resumo]').textContent = vis.length + ' em aberto, ' + n + (n === 1 ? ' vencido, ' : ' vencidos, ') + p + ' a vencer em cinco dias'; S('.pp-l-caso').hidden = !atual; if (!atual) return;
+    const pr = atual.dataset.limite === '60'; S('.pp-l-caso h3').textContent = 'Caso ' + atual.querySelector('strong').textContent; S('.pp-l-caso p').textContent = atual.querySelector('span').textContent; S('[data-corridos]').textContent = atual.dataset.dias; S('[data-prazo]').textContent = atual.dataset.limite + ' dias' + (pr ? ', já prorrogado' : ''); const b = S('[data-prorroga]'); b.disabled = pr; b.textContent = pr ? 'Já foi prorrogado' : 'Prorrogar por 30 dias';
+  };
+  li.forEach(l => l.firstElementChild.addEventListener('click', () => { atual = l; mostra(); }));
+  S('[data-responde]').addEventListener('click', () => { const l = atual, pai = l.parentElement, prox = l.nextSibling; l.remove(); mostra(); PaperUI.aviso('Caso ' + l.querySelector('strong').textContent + ' respondido', { tipo: 'ok', acao: 'Desfazer', aoAgir: () => { pai.insertBefore(l, prox?.isConnected ? prox : null); atual = l; mostra(); } }); });
+  S('[data-prorroga]').addEventListener('click', () => { atual.dataset.limite = 60; mostra(); }); let larga = 0; new ResizeObserver(e => { const w = e[0].contentRect.width; if (w !== larga) { larga = w; requestAnimationFrame(mostra); } }).observe(raiz); mostra();
+}</script>` },
+{ id: 'l-pilhas', k: 'L125', g: 'Institucional', n: 'Onde está parado', b: 'layout sóbrio gargalo setores tramitação processos pilha carga de trabalho bottleneck', d: 'Uma pilha de papel por setor. A mais alta é o gargalo, e a folha encaminhada muda de pilha.', a: [], js: 1, l: 1, h: `
+<div class="pp-l pp-l-sobrio" id="l-pi"><div class="pp-l-parados">
+<header><h2>Onde está parado</h2><p role="status" data-resumo></p></header>
+<div class="pp-l-mesa-setores">${SETORES.map(([n], i) => `<button type="button" data-setor="${i}"><span class="pp-l-pilha-papel" aria-hidden="true"></span><strong>${n}</strong><small></small></button>`).join('')}</div>
+<section><h3></h3><p data-rumo></p><ul></ul></section>
+</div></div>
+<script>{
+  const raiz = document.querySelector('#l-pi'), S = ${JSON.stringify(SETORES)}, B = [...raiz.querySelectorAll('[data-setor]')], dias = n => n ? n + (n === 1 ? ' dia' : ' dias') : 'hoje'; let atual = 2;
+  const mostra = novo => {
+    B.forEach((b, i) => { const l = [...S[i][1]].sort((a, z) => a[1] - z[1]), velho = l.at(-1)?.[1] || 0; b.setAttribute('aria-pressed', i === atual); b.firstElementChild.innerHTML = l.map((d, k) => '<i style="--r:' + ((k * 37 + i * 13) % 7 - 3) + '"' + (d[1] > 15 ? ' data-velho' : '') + (i === novo && d.novo ? ' data-novo' : '') + '></i>').join(''); b.querySelector('small').textContent = l.length ? l.length + (l.length === 1 ? ' processo' : ' processos') : 'Mesa vazia'; });
+    const [nome, l] = S[atual], total = S.reduce((s, x) => s + x[1].length, 0), maior = S.reduce((a, b) => b[1].length > a[1].length ? b : a); raiz.querySelector('[data-resumo]').textContent = total + ' processos em andamento. ' + maior[0] + ' tem ' + maior[1].length + '.';
+    raiz.querySelector('h3').textContent = nome; raiz.querySelector('[data-rumo]').textContent = atual < S.length - 1 ? 'Daqui segue para: ' + S[atual + 1][0] : 'Último passo antes de concluir'; const ord = [...l].sort((a, b) => b[1] - a[1]); raiz.querySelector('ul').innerHTML = ord.map(d => '<li' + (d[1] > 15 ? ' data-velho' : '') + '><strong>' + d[0] + '</strong><span>' + (d[1] ? 'há ' + dias(d[1]) : 'chegou hoje') + '</span><button type="button" class="pp-botao pp-pequeno" data-i="' + l.indexOf(d) + '" aria-label="' + (atual < S.length - 1 ? 'Encaminhar ' : 'Concluir ') + d[0] + '">' + (atual < S.length - 1 ? 'Encaminhar' : 'Concluir') + '</button></li>').join('') || '<li>Nada parado aqui.</li>'; S.forEach(x => x[1].forEach(d => delete d.novo));
+  };
+  B.forEach((b, i) => b.addEventListener('click', () => { atual = i; mostra(); }));
+  raiz.querySelector('ul').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (!b) return; const [d] = S[atual][1].splice(+b.dataset.i, 1); d[1] = 0; if (atual < S.length - 1) { d.novo = true; S[atual + 1][1].push(d); } else PaperUI.aviso(d[0] + ' concluído', { tipo: 'ok' }); mostra(atual + 1); (raiz.querySelector('ul button') || B[atual]).focus({ preventScroll: true }); }); mostra();
+}</script>` },
+{ id: 'l-protocolo', k: 'L126', g: 'Institucional', n: 'Livro de protocolo', b: 'layout sóbrio registro entrada documento número sequencial recibo secretaria cartório ledger', d: 'O que chega ganha número, data e carimbo, e entra na primeira linha do livro.', a: [], js: 1, l: 1, h: `
+<div class="pp-l pp-l-sobrio" id="l-pt"><div class="pp-l-protocolo">
+<form data-pp-l-confere novalidate><h2>Dar entrada</h2>
+<div class="pp-campo"><label for="l-pt-q">Quem entrega</label><input class="pp-entrada" id="l-pt-q" required autocomplete="off"><p class="pp-ajuda pp-ruim" hidden>Escreva o nome da pessoa ou da instituição</p></div>
+<div class="pp-campo"><label for="l-pt-t">Tipo</label><div class="pp-selecao"><select class="pp-entrada" id="l-pt-t"><option>Requerimento</option><option>Ofício</option><option>Recurso</option><option>Proposta</option></select></div></div>
+<div class="pp-campo"><label for="l-pt-a">Assunto</label><input class="pp-entrada" id="l-pt-a" required autocomplete="off"><p class="pp-ajuda pp-ruim" hidden>Escreva o assunto em poucas palavras</p></div>
+<button class="pp-botao pp-cor">Registrar</button></form>
+<section class="pp-l-livro-p"><header><div><h2>Livro de protocolo</h2><p>Novembro de 2026</p></div><label class="pp-busca"><span class="pp-oculto">Buscar no livro</span><input class="pp-entrada" type="search" placeholder="Nome, número ou assunto"><button type="button" data-pp-limpa aria-label="Limpar busca"></button></label></header>
+<ol>${LIVRO_P.map(([n, d, q, t, a]) => `<li><b>${n}</b><time>${d}</time><div><strong>${q}</strong><span>${t}: ${a}</span></div></li>`).join('')}</ol><p data-vazio hidden>Nenhum registro encontrado.</p></section>
+</div></div>
+<script>{
+  const raiz = document.querySelector('#l-pt'), ol = raiz.querySelector('ol'), busca = raiz.querySelector('[type=search]'), S = s => s.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase(); let n = 1207;
+  const filtra = () => { let k = 0; [...ol.children].forEach(l => { l.hidden = !S(l.textContent).includes(S(busca.value.trim())); k += !l.hidden; }); raiz.querySelector('[data-vazio]').hidden = !!k; };
+  busca.addEventListener('input', filtra);
+  raiz.querySelector('form').addEventListener('pp-l-ok', e => {
+    const f = e.target, li = document.createElement('li'), T = (tag, t) => { const x = document.createElement(tag); x.textContent = t; return x; }, num = (++n).toLocaleString('pt-BR'), d = document.createElement('div'), hoje = new Date();
+    d.append(T('strong', f.querySelector('#l-pt-q').value.trim()), T('span', f.querySelector('#l-pt-t').value + ': ' + f.querySelector('#l-pt-a').value.trim())); const c = T('span', 'Recebido'); c.className = 'pp-carimbo'; li.append(T('b', num), T('time', hoje.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })), d, c); busca.value = ''; ol.prepend(li); filtra(); PaperUI.carimbar(c); f.reset(); f.querySelector('input').focus({ preventScroll: true }); PaperUI.aviso('Protocolo ' + num + ' registrado', { tipo: 'ok' });
+  });
+}</script>` },
+{ id: 'l-reuniao', k: 'L127', g: 'Institucional', n: 'Condução de reunião', b: 'layout sóbrio conselho pauta votação ata secretário deliberação comitê minutes', d: 'A pauta de um lado, o item em votação no centro e a ata que se escreve conforme a reunião anda.', a: [], js: 1, l: 1, h: `
+<div class="pp-l pp-l-sobrio" id="l-ru"><div class="pp-l-reuniao">
+<nav aria-label="Pauta"><h3>Pauta</h3><ol>${PAUTA_R.map(p => `<li><button type="button">${p[0]}</button></li>`).join('')}</ol></nav>
+<section><p data-ordem></p><h2 tabindex="-1"></h2><p data-texto></p>
+<ul class="pp-l-votacao">${CONSELHO.map((n, i) => `<li role="radiogroup" aria-label="Voto de ${n}"><strong>${n}</strong><div>${[['s', 'Sim'], ['n', 'Não'], ['a', 'Abstém']].map(([v, t]) => `<label><input type="radio" name="l-ru-${i}" value="${v}">${t}</label>`).join('')}</div></li>`).join('')}</ul>
+<div class="pp-l-linha"><strong role="status" data-placar></strong><div class="pp-fila"><button type="button" class="pp-botao pp-texto" data-todos>Todos votam sim</button><button type="button" class="pp-botao pp-cor" data-encerra>Encerrar o item</button></div></div></section>
+<aside><h3>Ata</h3><div data-ata><p>Aos dezoito dias de novembro de 2026, às 14h, reuniu-se o conselho, com cinco membros presentes.</p></div></aside>
+</div></div>
+<script>{
+  const raiz = document.querySelector('#l-ru'), P = ${JSON.stringify(PAUTA_R)}, S = s => raiz.querySelector(s), itens = [...raiz.querySelectorAll('nav button')], R = [...raiz.querySelectorAll('.pp-l-votacao input')], votos = P.map(() => ({})), feito = P.map(() => ''); let i = 0;
+  const soma = () => { const v = Object.values(votos[i]); return ['s', 'n', 'a'].map(x => v.filter(y => y === x).length); };
+  const mostra = foco => {
+    S('[data-ordem]').textContent = 'Item ' + (i + 1) + ' de ' + P.length; S('h2').textContent = P[i][0]; S('[data-texto]').textContent = P[i][1]; R.forEach(r => { r.checked = votos[i][r.name] === r.value; r.disabled = !!feito[i]; }); itens.forEach((b, k) => { k === i ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'); b.dataset.fim = feito[k]; });
+    const [s, n, a] = soma(), t = s + n + a; S('[data-placar]').textContent = feito[i] || (t ? s + ' sim, ' + n + ' não, ' + a + (a === 1 ? ' abstenção' : ' abstenções') : 'Ninguém votou ainda'); S('[data-todos]').hidden = !!feito[i]; const b = S('[data-encerra]'); b.disabled = !feito[i] && t < 5; b.textContent = feito[i] ? (feito.includes('') ? 'Ir para o próximo' : 'Reunião concluída') : 'Encerrar o item'; if (feito[i] && !feito.includes('')) b.disabled = true; if (foco) S('h2').focus({ preventScroll: true });
+  };
+  itens.forEach((b, k) => b.addEventListener('click', () => { i = k; mostra(); })); raiz.addEventListener('change', e => { votos[i][e.target.name] = e.target.value; mostra(); });
+  S('[data-todos]').addEventListener('click', () => { R.forEach(r => { if (r.value === 's') votos[i][r.name] = 's'; }); mostra(); });
+  S('[data-encerra]').addEventListener('click', () => {
+    if (!feito[i]) { const [s, n, a] = soma(); feito[i] = s > n ? 'Aprovado' : s === n ? 'Empate' : 'Rejeitado'; const p = document.createElement('p'), conta = n || a ? s + ' votos a favor, ' + n + ' contra e ' + a + (a === 1 ? ' abstenção' : ' abstenções') : 'unanimidade'; p.textContent = 'Item ' + (i + 1) + '. ' + P[i][0] + ': ' + feito[i].toLowerCase() + (n || a ? ', com ' : ' por ') + conta + '.'; S('[data-ata]').append(p); if (!feito.includes('')) { const f = document.createElement('p'); f.textContent = 'Nada mais havendo a tratar, encerrou-se a reunião.'; S('[data-ata]').append(f); } }
+    const prox = feito.findIndex(f => !f); if (prox > -1) { i = prox; mostra(true); } else mostra();
+  }); mostra();
+}</script>` },
+{ id: 'l-riscos', k: 'L128', g: 'Institucional', n: 'Matriz de riscos', b: 'layout sóbrio gestão de riscos probabilidade impacto heatmap controle interno governança', d: 'Riscos sobre um quadro de cinco por cinco. Compare hoje com o que sobra depois das medidas.', a: ['dados'], js: 1, l: 1, h: `
+<div class="pp-l pp-l-sobrio" id="l-ri"><div class="pp-l-riscos">
+<header class="pp-l-linha"><div><h2>Matriz de riscos</h2><p role="status" data-resumo></p></div>${segm('l-ri-q', 'Momento', [['1', 'Hoje'], ['2', 'Depois das medidas']])}</header>
+<div class="pp-l-quadro-riscos"><b class="pp-l-eixo-y">Impacto</b><div class="pp-l-casas">${NIVEL.map((l, y) => `<span>${IMP[y]}</span>${l.map(n => `<i data-n="${n}">${n}</i>`).join('')}`).join('')}<span></span>${PROB.map(p => `<span>${p}</span>`).join('')}<div class="pp-l-fichas-risco">${RISCOS.map((r, i) => `<button type="button" aria-label="Risco ${i + 1}: ${r[0]}">${i + 1}</button>`).join('')}</div></div><b>Probabilidade</b></div>
+<aside><h3></h3><dl class="pp-detalhes"><dt>Nível</dt><dd data-nivel></dd><dt>Medida</dt><dd data-medida></dd><dt>Responde</dt><dd data-quem></dd></dl><p data-diz></p>
+<div class="pp-campo"><label for="l-ri-l">Limite aceito, de 1 a 25</label><div class="pp-numero"><button type="button" class="pp-botao" data-pp-passo="-1" aria-label="Diminuir">−</button><input type="number" id="l-ri-l" value="15" min="1" max="25"><button type="button" class="pp-botao" data-pp-passo="1" aria-label="Aumentar">+</button></div></div></aside>
+</div></div>
+<script>{
+  const raiz = document.querySelector('#l-ri'), S = s => raiz.querySelector(s), R = ${JSON.stringify(RISCOS)}, N = ${JSON.stringify(NIVEL)}, B = [...raiz.querySelectorAll('.pp-l-fichas-risco button')]; let atual = 2;
+  const mostra = () => {
+    const q = +S('[name=l-ri-q]:checked').value, lim = +S('#l-ri-l').value, casa = {}, nivel = i => N[R[i][q][0]][R[i][q][1]]; let fora = 0;
+    raiz.querySelectorAll('.pp-l-casas>i').forEach(c => { const n = +c.dataset.n; c.dataset.zona = n > lim ? 'alta' : n > lim * .55 ? 'media' : 'baixa'; });
+    B.forEach((b, i) => { const [y, x] = R[i][q], k = casa[y + ',' + x] = (casa[y + ',' + x] ?? -1) + 1; b.style.setProperty('--x', x); b.style.setProperty('--y', y); b.style.setProperty('--k', k); b.setAttribute('aria-pressed', i === atual); fora += nivel(i) > lim; });
+    S('[data-resumo]').textContent = fora ? fora + (fora === 1 ? ' risco acima' : ' riscos acima') + ' do limite aceito' : 'Todos dentro do limite aceito'; const r = R[atual], a = N[r[1][0]][r[1][1]], d = N[r[2][0]][r[2][1]];
+    S('aside h3').textContent = atual + 1 + '. ' + r[0]; S('[data-nivel]').textContent = a + ' hoje, ' + d + ' depois'; S('[data-medida]').textContent = r[3]; S('[data-quem]').textContent = r[4]; S('[data-diz]').textContent = d > lim ? 'Mesmo com a medida, passa do limite. Precisa de outra ação.' : a > lim ? 'A medida traz o risco para dentro do limite.' : 'Já está dentro do limite.';
+  };
+  B.forEach((b, i) => b.addEventListener('click', () => { atual = i; mostra(); })); raiz.addEventListener('change', mostra); raiz.addEventListener('input', mostra); mostra();
+}</script>` },
+{ id: 'l-emissao', k: 'L129', g: 'Institucional', n: 'Emissão de documentos', b: 'layout sóbrio certidão declaração certificado assinatura selo código validação gerador', d: 'O documento no centro, com moldura e selo. Preencha ao lado, assine e ele ganha número e código.', a: [], js: 1, l: 1, h: `
+<div class="pp-l pp-l-sobrio" id="l-em"><div class="pp-l-emissao">
+<form><h2>Emitir documento</h2>
+<div class="pp-campo"><label for="l-em-m">Modelo</label><div class="pp-selecao"><select class="pp-entrada" id="l-em-m"><option value="0">Declaração de presença</option><option value="1">Certidão de vínculo</option><option value="2">Certificado de curso</option></select></div></div>
+<div class="pp-campo"><label for="l-em-n">Nome completo</label><input class="pp-entrada" id="l-em-n" value="Iara Melo" autocomplete="off"></div>
+<div class="pp-campo"><label for="l-em-d">Detalhe</label><input class="pp-entrada" id="l-em-d" autocomplete="off"></div>
+<button type="submit" class="pp-botao pp-cor">Assinar e emitir</button><button type="button" class="pp-botao pp-texto" data-outro hidden>Emitir outro</button></form>
+<article class="pp-l-diploma" aria-live="polite">${brasao}<p>Instituto de Vila Serena</p><h3></h3><p data-corpo></p><footer><div><b data-assina></b><span>Clara Nunes<br>Secretária-geral</span></div><div class="pp-l-selo-oficial" hidden><svg viewBox="0 0 120 120" aria-hidden="true"><path d="${Array.from({ length: 48 }, (_, i) => { const a = i * 7.5 * Math.PI / 180, r = i % 2 ? 52 : 58; return (i ? 'L' : 'M') + (60 + r * Math.cos(a)).toFixed(1) + ' ' + (60 + r * Math.sin(a)).toFixed(1); }).join('')}Z"/><circle cx="60" cy="60" r="42"/><circle cx="60" cy="60" r="36"/><path class="visto" d="m44 61 11 11 22-24"/></svg></div></footer><small data-codigo></small></article>
+</div></div>
+<script>{
+  const raiz = document.querySelector('#l-em'), S = s => raiz.querySelector(s), M = [['Declaração', 'na reunião de 18 de novembro', (n, d) => 'Declaramos que ' + n + ' esteve presente ' + d + ', das 14h às 16h.'], ['Certidão', 'no setor de cadastro', (n, d) => 'Certificamos que ' + n + ' trabalha neste Instituto desde 2 de março de 2021, ' + d + '.'], ['Certificado', 'Atendimento ao público', (n, d) => 'Certificamos que ' + n + ' concluiu o curso ' + d + ', com 20 horas de aula.']]; let num = 341;
+  const mostra = () => { const m = M[S('#l-em-m').value]; S('h3').textContent = m[0]; S('[data-corpo]').textContent = m[2](S('#l-em-n').value.trim() || '(nome)', S('#l-em-d').value.trim() || '(detalhe)'); };
+  const trava = v => { raiz.querySelectorAll('form :is(input,select)').forEach(c => c.disabled = v); S('[type=submit]').hidden = v; S('[data-outro]').hidden = !v; S('.pp-l-selo-oficial').hidden = !v; S('[data-assina]').textContent = v ? 'Clara Nunes' : ''; if (!v) S('[data-codigo]').textContent = 'Sem valor até ser assinado'; };
+  S('#l-em-m').addEventListener('change', e => { S('#l-em-d').value = M[e.target.value][1]; mostra(); }); S('form').addEventListener('input', mostra);
+  S('form').addEventListener('submit', e => { e.preventDefault(); const c = S('#l-em-n'); if (!c.value.trim()) { c.setAttribute('aria-invalid', 'true'); c.focus(); return PaperUI.aviso('Escreva o nome de quem recebe.', { tipo: 'erro' }); } c.removeAttribute('aria-invalid'); trava(true); S('[data-codigo]').textContent = 'Documento ' + ++num + '/2026. Código para conferir: ' + Array.from({ length: 3 }, () => Math.random().toString(36).slice(2, 6).toUpperCase().padEnd(4, 'X')).join('-'); S('[data-outro]').focus({ preventScroll: true }); });
+  S('[data-outro]').addEventListener('click', () => { trava(false); S('#l-em-n').value = ''; mostra(); S('#l-em-n').focus({ preventScroll: true }); }); S('#l-em-d').value = M[0][1]; trava(false); mostra();
 }</script>` },
 ]);
 }

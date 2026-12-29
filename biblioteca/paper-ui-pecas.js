@@ -111,4 +111,66 @@ r('.pp-p-musica', o => {
 });
 const angulo = (m, e) => { const q = m.getBoundingClientRect(); return Math.atan2(e.clientY - q.top - q.height / 2, e.clientX - q.left - q.width / 2) * 180 / Math.PI; };
 P.arrasto('.pp-p-manivela', { inicio: (m, p) => { p.d.a = angulo(m, p.e); paraM(m.closest('.pp-p-musica')); }, move: (m, p) => { const a = angulo(m, p.e), d = ((a - p.d.a + 540) % 360) - 180, o = m.closest('.pp-p-musica'); p.d.a = a; andaM(o, o.pos + d / 90); } });
+/* ---- Letreiro: <span class="pp-p-letreiro" data-casas="8" data-texto="SANTOS"></span>. Mude data-texto; cada letra diferente gira ---- */
+const giraL = async (i, novo, atraso) => {
+  const velho = i.dataset.c; if (velho === novo) return; const vez = i.vez = (i.vez || 0) + 1, fim = () => { i.dataset.c = i.dataset.b = novo; i.replaceChildren(); };
+  if (calmo()) return fim(); await espera(atraso); if (vez !== i.vez || !i.isConnected) return;
+  const ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789', passos = [ABC[sorte(0, 36) | 0], ABC[sorte(0, 36) | 0], novo];
+  for (const c of passos) {
+    const a = no('b'), b = no('b'); a.dataset.c = i.dataset.b = i.dataset.c; b.dataset.c = c; i.dataset.c = c; i.replaceChildren(a, b); const d = tempo(70);
+    b.animate([{ transform: 'rotate(90deg)' }, { transform: 'rotate(90deg)' }], { duration: d, fill: 'forwards' });
+    await a.animate([{ transform: 'none' }, { transform: 'rotate(-90deg)' }], { duration: d, easing: 'ease-in', fill: 'forwards' }).finished; if (vez !== i.vez) return;
+    await b.animate([{ transform: 'rotate(90deg)' }, { transform: 'none' }], { duration: d, easing: 'ease-out', fill: 'forwards' }).finished; if (vez !== i.vez) return;
+  }
+  fim();
+};
+const mostraL = (o, parado) => {
+  const t = (o.dataset.texto || '').toLocaleUpperCase('pt-BR'), n = +o.dataset.casas || t.length; o.setAttribute('role', 'img'); o.setAttribute('aria-label', o.dataset.texto || 'vazio');
+  while (o.children.length < n) { const i = no('i'); i.dataset.c = i.dataset.b = ' '; o.append(i); } while (o.children.length > n) o.lastElementChild.remove();
+  [...t.padEnd(n).slice(0, n)].forEach((c, k) => { const i = o.children[k]; if (parado) i.dataset.c = i.dataset.b = c; else giraL(i, c, k * 28); });
+};
+r('.pp-p-letreiro', o => { mostraL(o, true); new MutationObserver(() => mostraL(o)).observe(o, { attributes: true, attributeFilter: ['data-texto', 'data-casas'] }); });
+
+/* ---- Comanda: data-minutos conta a espera; data-atencao e data-atraso dizem quando a cor muda. pp-pronta traz { desfaz() } ---- */
+const esperaC = c => { const m = +c.dataset.minutos || 0, t = c.querySelector('time'), e = m >= (+c.dataset.atraso || 12) ? 'atraso' : m >= (+c.dataset.atencao || 7) ? 'atencao' : 'nova'; c.dataset.espera = e; if (t) t.textContent = `${m} min${e === 'atraso' ? ', atrasada' : ''}`; };
+const completaC = c => c.toggleAttribute('data-completa', $$('li>button', c).every(b => b.getAttribute('aria-pressed') === 'true'));
+r('.pp-p-comanda', c => {
+  esperaC(c); completaC(c); new MutationObserver(() => esperaC(c)).observe(c, { attributes: true, attributeFilter: ['data-minutos'] });
+  const passa = setInterval(() => { if (c.isConnected) c.dataset.minutos = (+c.dataset.minutos || 0) + 1; else if (!c.guardada) clearInterval(passa); }, 60000);
+  c.addEventListener('click', async e => {
+    const i = e.target.closest('li>button'); if (i) { const v = i.getAttribute('aria-pressed') !== 'true'; i.setAttribute('aria-pressed', v); completaC(c); return emite(c, 'pp-risca', { item: i.textContent.trim(), feito: v }); }
+    if (!e.target.closest('[data-pronta]') || c.guardada) return; c.guardada = true; const pai = c.parentElement, antes = c.nextElementSibling, outros = [...pai.children].filter(x => x !== c), q = outros.map(x => x.getBoundingClientRect());
+    await c.animate([{ transform: 'none', opacity: 1 }, { transform: 'translate(9px) rotate(-1.5deg)', opacity: 1, offset: .3 }, { transform: 'translate(-70px) rotate(4deg)', opacity: 0 }], { duration: tempo(420), easing: 'ease-in' }).finished;
+    c.remove(); const z = pai.offsetWidth ? pai.getBoundingClientRect().width / pai.offsetWidth : 1;
+    outros.forEach((x, k) => { const n = x.getBoundingClientRect(), dx = (q[k].left - n.left) / z, dy = (q[k].top - n.top) / z; if (dx || dy) x.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: 'none' }], { duration: tempo(320), easing: 'cubic-bezier(.2,.8,.3,1)' }); });
+    emite(pai, 'pp-pronta', { comanda: c, desfaz: () => { if (!c.guardada) return; c.guardada = false; pai.insertBefore(c, antes?.parentElement === pai ? antes : null); c.animate([{ transform: 'translate(-60px) rotate(4deg)', opacity: 0 }, { transform: 'translate(4px) rotate(-1.5deg)', opacity: 1, offset: .7 }, { transform: 'none' }], { duration: tempo(380), easing: 'ease-out' }); } });
+  });
+});
+
+/* ---- Barbante: <div class="pp-p-ligados"><div id="a" data-liga="#b">…</div><div id="b">…</div></div>. PaperUI.correr('#a', '#b') leva uma conta pelo fio ---- */
+const NS = 'http://www.w3.org/2000/svg';
+const fiosB = o => {
+  // medida pelo leiaute, e não pela tela: não se confunde com zoom nem com o item erguido pelo ponteiro
+  if (!o.fios || !o.offsetWidth) return; const mede = e => { let x = 0, y = 0; const w = e.offsetWidth, h = e.offsetHeight; for (; e && e !== o; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; } return { left: x, top: y, right: x + w, bottom: y + h, width: w, height: h }; }, vivos = new Set();
+  $$('[data-liga]', o).forEach(a => { if (!a.offsetParent) return; for (const s of a.dataset.liga.split(',')) {
+    const b = o.querySelector(s.trim()); if (!b || !b.offsetParent) continue; const k = (a.id || a.dataset.liga) + '>' + b.id; vivos.add(k);
+    const p = mede(a), q = mede(b), vao = Math.max(q.left - p.right, p.left - q.right);
+    let d; if (vao > 8) { const ida = q.left > p.right, x1 = (ida ? p.right : p.left), x2 = (ida ? q.left : q.right), y1 = (p.top + p.height / 2), y2 = (q.top + q.height / 2), f = (x2 - x1) * .5, cai = Math.min(22, Math.abs(x2 - x1) * .14); d = `M${x1} ${y1}C${x1 + f} ${y1 + cai} ${x2 - f} ${y2 + cai} ${x2} ${y2}`; }
+    else { const desce = q.top > p.top, x1 = (p.left + p.width / 2), x2 = (q.left + q.width / 2), y1 = (desce ? p.bottom : p.top), y2 = (desce ? q.top : q.bottom), f = (y2 - y1) * .5, lado = Math.abs(x2 - x1) < 6 ? 7 : 0; d = `M${x1} ${y1}C${x1 + lado} ${y1 + f} ${x2 - lado} ${y2 - f} ${x2} ${y2}`; }
+    let g = o.fios.get(k); if (!g) { g = document.createElementNS(NS, 'g'); g.innerHTML = '<path/><path/><path/>'; o.desenho.append(g); o.fios.set(k, g); }
+    g.toggleAttribute('data-solto', a.hasAttribute('data-solto') || b.hasAttribute('data-solto')); for (const c of g.querySelectorAll('path')) c.setAttribute('d', d);
+  } });
+  o.fios.forEach((g, k) => { if (!vivos.has(k)) { g.remove(); o.fios.delete(k); } });
+};
+r('.pp-p-ligados', o => {
+  o.desenho = document.createElementNS(NS, 'svg'); o.desenho.setAttribute('class', 'pp-p-fios'); o.desenho.setAttribute('aria-hidden', 'true'); o.prepend(o.desenho); o.fios = new Map(); let pede = 0;
+  const refaz = () => { cancelAnimationFrame(pede); pede = requestAnimationFrame(() => fiosB(o)); }, olho = new ResizeObserver(refaz), olha = () => { olho.disconnect(); olho.observe(o); $$('[data-liga],[id]', o).forEach(e => { if (!o.desenho.contains(e)) olho.observe(e); }); }; olha();
+  new MutationObserver(m => { if (m.every(x => o.desenho.contains(x.target))) return; if (m.some(x => x.type === 'childList')) olha(); refaz(); }).observe(o, { subtree: true, childList: true, attributes: true, attributeFilter: ['data-liga', 'data-solto', 'hidden', 'style'] }); refaz(); document.fonts?.ready.then(refaz);
+});
+P.barbante = alvo => fiosB(P.util.acha(alvo));
+P.correr = async (de, para) => {
+  const a = P.util.acha(de), b = P.util.acha(para), o = a.closest('.pp-p-ligados'); let g = o.fios.get(a.id + '>' + b.id), volta = false; if (!g) { g = o.fios.get(b.id + '>' + a.id); volta = true; } if (!g || calmo()) return;
+  const c = document.createElementNS(NS, 'circle'), p = g.children[1], n = p.getTotalLength(), dur = tempo(Math.min(620, 260 + n)), t0 = performance.now(); c.setAttribute('r', 7); g.append(c);
+  await new Promise(f => { const anda = t => { const k = Math.min(1, Math.max(0, (t - t0) / dur)), s = k * k * (3 - 2 * k), q = p.getPointAtLength(n * (volta ? 1 - s : s)); c.setAttribute('cx', q.x); c.setAttribute('cy', q.y); k < 1 && o.isConnected ? requestAnimationFrame(anda) : f(); }; anda(t0); }); c.remove();
+};
 })();

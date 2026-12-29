@@ -19,7 +19,7 @@ try:
     ids=[x for x in d.execute_script("return [...document.querySelectorAll('#lista a')].map(a=>a.hash.slice(1))") if not quer or x in quer]
     print(nome,d.capabilities.get('browserVersion'),len(ids),'papel',d.execute_script("return [CSS.supports('appearance:base-select'),CSS.supports('selector(:has(a))'),CSS.supports('width:1cqi'),CSS.supports('zoom:1')]"))
     for i in ids:
-        d.execute_script("location.hash=arguments[0]",i);time.sleep(.6)
+        d.execute_script("location.hash=arguments[0]",i);time.sleep(1.1)
         for w in(1240,390):
             d.execute_script("const i=document.querySelector('[name=larg][value=\"'+arguments[0]+'\"]');i.checked=true;i.dispatchEvent(new Event('change',{bubbles:true}))",str(w));time.sleep(.35)
             r=d.execute_script("""const s=document.querySelector('#palco'),R=s.getBoundingClientRect();return{o:s.scrollWidth-s.clientWidth,f:[...s.querySelectorAll('*')].filter(e=>{const q=e.getBoundingClientRect();return q.width&&!e.closest('svg,.pp-oculto,nav,.pp-tabela,.pp-carta,.pp-quadro,.pp-l-tira')&&q.right>R.right+2}).slice(0,3).map(e=>e.className||e.tagName)}""")
