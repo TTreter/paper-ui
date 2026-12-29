@@ -12,9 +12,9 @@ Tema de interface com textura de papel e animações suaves, em CSS e JavaScript
 
 ## O que tem
 
-- **373 elementos e animações**: botões, campos, navegação, janelas, gráficos, calendários, dobras, carimbos e transições de tela.
+- **376 elementos e animações**: botões, campos, navegação, janelas, gráficos, calendários, dobras, carimbos e transições de tela.
 - **382 variações** desses elementos, cada uma em uma classe a mais.
-- **63 layouts** para dashboards, sistemas e sites, que se adaptam a celular, tablet e computador.
+- **83 layouts** para dashboards, painéis, sistemas e sites, que se adaptam a celular, tablet e computador.
 - **Quatro papéis**, com ritmo das animações e força do grão ajustáveis.
 - **Movimento reduzido** respeitado conforme a preferência do sistema.
 
@@ -79,8 +79,9 @@ Mude o atributo `data-pp-papel` para `algodao`, `azul`, `kraft`, `noite` ou `aut
 |---|---|---|
 | [![Layout de analítico](biblioteca/miniaturas/l-analitico.jpg)](https://ttreter.github.io/paper-ui/layouts.html#l-analitico) | [![Layout de quadro](biblioteca/miniaturas/l-quadro.jpg)](https://ttreter.github.io/paper-ui/layouts.html#l-quadro) | [![Layout de calendário](biblioteca/miniaturas/l-calendario.jpg)](https://ttreter.github.io/paper-ui/layouts.html#l-calendario) |
 | [![Layout de portal](biblioteca/miniaturas/l-portal.jpg)](https://ttreter.github.io/paper-ui/layouts.html#l-portal) | [![Layout de revista](biblioteca/miniaturas/l-revista.jpg)](https://ttreter.github.io/paper-ui/layouts.html#l-revista) | [![Layout de editor de documento](biblioteca/miniaturas/l-editor.jpg)](https://ttreter.github.io/paper-ui/layouts.html#l-editor) |
+| [![Layout de painel em forma de prédio](biblioteca/miniaturas/l-predio.jpg)](https://ttreter.github.io/paper-ui/layouts.html#l-predio) | [![Layout de gaveta de fichas](biblioteca/miniaturas/l-gaveta.jpg)](https://ttreter.github.io/paper-ui/layouts.html#l-gaveta) | [![Layout de boletim da direção](biblioteca/miniaturas/l-boletim.jpg)](https://ttreter.github.io/paper-ui/layouts.html#l-boletim) |
 
-[Ver os 63 layouts](https://ttreter.github.io/paper-ui/layouts.html)
+[Ver os 83 layouts](https://ttreter.github.io/paper-ui/layouts.html)
 
 ## Usar com uma IA
 

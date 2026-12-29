@@ -47,4 +47,28 @@ modulo('pecas', 'pecas', [
 <div class="pp-p-lente"><p>A resposta é: o papel lembra de cada dobra que recebeu.</p></div>` },
 { id: 'musica', n: 'Caixinha de música', b: 'som áudio sequenciador manivela furos music box sequencer', d: 'Fure a tira de papel e gire a manivela. Cada furo é uma nota. data-furos guarda a melodia.', t: 'Segue a mão', js: 1, l: 1, u: ['arrasta'], h: `
 <div class="pp-p-musica" data-nome="Gire a manivela" data-furos="05 2 3 25 04 3 2 36 14 3 4 47 03 2 1 0"></div>` },
+{ id: 'letreiro', n: 'Letreiro de palhetas', b: 'split flap painel aeroporto rodoviária letras girar placar departure board', d: 'Cada letra gira até a nova. Mude o atributo data-texto; data-casas fixa a largura.', t: 'Palheta 140', js: 1, h: `
+<div style="display:grid;gap:14px;justify-items:start">
+  <span class="pp-p-letreiro" id="ex-letreiro" data-casas="9" data-texto="Santos"></span>
+  <button class="pp-botao pp-pequeno" onclick="const l = document.querySelector('#ex-letreiro'), v = ['Santos', 'Belém', 'Olinda', 'Ouro Preto']; l.dataset.texto = v[(v.indexOf(l.dataset.texto) + 1) % 4]">Próximo destino</button>
+</div>` },
+{ id: 'comanda', n: 'Varal de comandas', b: 'cozinha pedido ticket kds kitchen order varal prendedor espera fila', d: 'O papel muda de cor com a espera. Clique no item para riscar e em Pronta para tirar do varal. O evento pp-pronta traz desfaz().', t: 'Riscar 240|Sair 420', js: 1, l: 1, h: `
+<ul class="pp-p-varal">
+  <li class="pp-p-comanda" data-minutos="13"><div><header><strong>Mesa 4</strong><time></time></header>
+    <ul><li><button aria-pressed="true"><b>2</b><span>Café coado</span></button></li><li><button aria-pressed="false"><b>1</b><span>Pão na chapa</span></button><em>sem manteiga</em></li></ul>
+    <button data-pronta>Pronta</button></div></li>
+  <li class="pp-p-comanda" data-minutos="8"><div><header><strong>Balcão</strong><time></time></header>
+    <ul><li><button aria-pressed="false"><b>3</b><span>Pão de queijo</span></button></li></ul>
+    <button data-pronta>Pronta</button></div></li>
+  <li class="pp-p-comanda" data-minutos="2"><div><header><strong>Mesa 9</strong><time></time></header>
+    <ul><li><button aria-pressed="false"><b>1</b><span>Bolo de milho</span></button></li></ul>
+    <button data-pronta>Pronta</button></div></li>
+</ul>` },
+{ id: 'barbante', n: 'Barbante que liga', b: 'fio conector ligação nós grafo fluxo linha connector string node', d: 'Um item com data-liga="#outro" ganha um fio até ele, que acompanha tamanho e posição. PaperUI.correr leva uma conta pelo fio.', t: 'Correr até 620', js: 1, h: `
+<div class="pp-p-ligados" style="display:flex;flex-wrap:wrap;gap:34px 70px;align-items:center;width:100%">
+  <div class="pp-cartao" id="ex-fio-a" data-liga="#ex-fio-b">Pedido</div>
+  <div class="pp-cartao" id="ex-fio-b" data-liga="#ex-fio-c">Pagamento</div>
+  <div class="pp-cartao" id="ex-fio-c">Entrega</div>
+</div>
+<button class="pp-botao pp-pequeno" style="margin-top:20px" onclick="PaperUI.correr('#ex-fio-a', '#ex-fio-b').then(() => PaperUI.correr('#ex-fio-b', '#ex-fio-c'))">Percorrer</button>` },
 ]);

@@ -1,6 +1,6 @@
 # Paper UI 0.2.0
 
-Tema de interface com textura de papel. São 373 elementos e animações em CSS e JavaScript puros, sem dependências nem etapa de build. Destes, 323 cobrem os 403 itens da pesquisa; o destino de cada um está em `COBERTURA.md`.
+Tema de interface com textura de papel. São 376 elementos e animações em CSS e JavaScript puros, sem dependências nem etapa de build. Destes, 323 cobrem os 403 itens da pesquisa; o destino de cada um está em `COBERTURA.md`.
 
 | Arquivo | Para que serve |
 |---|---|
@@ -11,11 +11,11 @@ Tema de interface com textura de papel. São 373 elementos e animações em CSS 
 | `paper-ui-estrutura.css`, `.js` | Mais 39: navegação, menus, painéis, quadros, janelas, paleta de comandos |
 | `paper-ui-dados.css`, `.js` | Mais 58: gráficos, medidores, carregamento, avisos, calendários |
 | `paper-ui-papel.css`, `.js` | Mais 54: dobras, livros, pop-ups, fitas, rasgos, marcas |
-| `paper-ui-pecas.css`, `.js` | Mais 8, fora da pesquisa: carimbo datador, cesto, fichário rotativo, senha, urna, balança, lente, caixinha de música |
+| `paper-ui-pecas.css`, `.js` | Mais 11, fora da pesquisa: carimbo datador, cesto, fichário rotativo, senha, urna, balança, lente, caixinha de música, letreiro de partidas, varal de comandas e barbante que liga elementos |
 | `paper-ui-animacoes.css`, `.js` | 42 transições e animações: trocas de tela, entradas, saídas, listas, rolagem, gestos |
 | `paper-ui-paginas.css`, `.js` | Passagem animada entre páginas do mesmo site; exemplo em `passagem-a.html` |
 | `paper-ui-variacoes.css`, `.js` e `paper-ui-variacoes-acoes.css`, `.js` | Variações dos elementos do núcleo e do módulo de ações, em classes `pp-v-*`. Carregue depois dos módulos. O `.js` só é preciso nas que o "Ver código" indicar |
-| `paper-ui-layouts.css`, `.js` | Layouts para dashboards, sistemas e sites. Carregue por último, com os módulos que cada um usa |
+| `paper-ui-layouts.css`, `.js` | 83 layouts para dashboards, painéis, sistemas e sites. Para o tom sóbrio, some `pp-l-sobrio` ao `pp-l`. Carregue por último, com os módulos que cada um usa |
 | `layouts.html` | Ver os layouts em celular, tablet e computador e copiar o código |
 | `index.html` | A biblioteca: ver, testar, buscar, filtrar e copiar o código |
 | `CONTEXTO-IA.md`, `contexto-ia/` | Para dar a uma IA: regras, HTML do núcleo e índice. Os modelos de cada módulo ficam na pasta |
