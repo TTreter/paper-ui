@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Biblioteca Paper UI</title>
 <meta name="description" content="Biblioteca de elementos de interface com textura de papel, em CSS e JavaScript puros: ver, testar e copiar o código.">
+<meta name="author" content="TTreter">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <meta name="claude:search" content="Biblioteca de elementos de interface com textura de papel, em português. Reúne 373 elementos e animações que funcionam, em sete categorias, com centenas de variações e dezenas de layouts prontos, com busca, filtros e código para copiar. A pessoa troca o papel, o ritmo das animações e a força do grão. Visual de papel recortado em azul carbono, também conhecido como UI kit, design system ou tema CSS de papel.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Gabarito:wght@600;800&family=Kalam:wght@400;700&display=swap">
@@ -24,8 +25,8 @@
 <body class="pp-pagina">
 <header class="topo">
   <svg id="recorte" aria-hidden="true"></svg>
-  <div>
-    <div><h1>Paper UI</h1><p>Uma biblioteca de elementos de papel para páginas e aplicações. Teste aqui, abra as variações, copie o código e ajuste o tema por variáveis.</p><p><a href="#usar">Como usar</a> &nbsp; <a href="layouts.html">Ver os layouts</a> &nbsp; <a href="exemplo.html">Ver uma página pronta</a></p></div>
+  <div class="abre">
+    <div><div class="marca"><h1>Paper UI</h1><a class="assina" href="https://github.com/TTreter">feito por TTreter</a></div><p>Uma biblioteca de elementos de papel para páginas e aplicações. Teste aqui, abra as variações, copie o código e ajuste o tema por variáveis.</p><p class="atalhos"><a href="#usar">Como usar</a><a href="layouts.html">Ver os layouts</a><a href="exemplo.html">Ver uma página pronta</a></p></div>
     <div id="vaga"><div id="ajustes" class="pp-papel" role="group" aria-labelledby="t-aj">
       <h2 id="t-aj">Teste o tema</h2>
       <fieldset><legend>Papel</legend><div class="pp-segmentado" id="s-papel"><label><input type="radio" name="papel" value="algodao" checked>Algodão</label><label><input type="radio" name="papel" value="azul">Azul</label><label><input type="radio" name="papel" value="kraft">Kraft</label><label><input type="radio" name="papel" value="noite">Noite</label></div></fieldset>
@@ -42,12 +43,12 @@
   <aside id="filtros" role="search" aria-label="Buscar e filtrar elementos">
     <label class="pp-oculto" for="busca">Buscar por nome ou categoria</label>
     <span class="pp-busca"><input class="pp-entrada" type="search" id="busca" placeholder="Nome ou categoria" autocomplete="off"><button type="button" data-pp-limpa aria-label="Limpar busca"></button></span>
-    <p id="conta" role="status"></p>
-    <h2 id="h-cat">Categoria</h2><div id="lista-cat" role="group" aria-labelledby="h-cat"></div>
-    <h2 id="h-uso">Mostrar só</h2><div id="lista-uso" role="group" aria-labelledby="h-uso"></div>
-    <button class="pp-botao pp-texto" id="limpar" hidden>Limpar busca e filtros</button>
+    <button class="pp-botao" id="abre-uso" aria-expanded="false" aria-controls="usos" data-pp-manual>Filtros</button>
+    <h2 id="h-cat">Categoria</h2><div id="lista-cat" role="radiogroup" aria-labelledby="h-cat"></div>
+    <div id="usos"><h2 id="h-uso">Mostrar só</h2><div id="lista-uso" role="group" aria-labelledby="h-uso"></div></div>
   </aside>
-  <div>
+  <div id="conteudo">
+    <div id="resumo"><p id="conta" role="status"></p><button class="pp-botao pp-texto pp-pequeno" id="limpar" hidden>Limpar busca e filtros</button></div>
     <main id="lista"></main>
     <div id="nada" class="pp-cavado" hidden><h2>Nenhum elemento encontrado</h2><p>Tente outra palavra ou retire um filtro.</p><button class="pp-botao" id="limpar2">Limpar busca e filtros</button></div>
     <section id="usar">
@@ -68,6 +69,11 @@
     </section>
   </div>
 </div>
+<footer class="rodape">
+  <div class="rasgo" aria-hidden="true"></div>
+  <div><strong>Paper UI</strong><a class="assina" href="https://github.com/TTreter">feito por TTreter</a></div>
+  <p class="atalhos"><a href="https://github.com/TTreter/paper-ui">Código no GitHub</a><a href="layouts.html">Layouts</a><a href="https://github.com/TTreter/paper-ui/blob/main/LICENSE">Licença MIT</a></p>
+</footer>
 <script src="paper-ui.js"></script>
 <script src="paper-ui-acoes.js"></script>
 <script src="paper-ui-entrada.js"></script>
